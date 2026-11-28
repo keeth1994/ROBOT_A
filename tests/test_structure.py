@@ -27,7 +27,7 @@ def main():
         "models/robot_b10.xml",
         "models/robot_b10_course.xml",
         "reference/robot_b10_manifest.json",
-        "reference/b91_gait.toml",
+        "reference/gait.toml",
         "servo_calibration/measurements.json",
     ):
         assert (ROOT / path).is_file(), path

@@ -25,7 +25,7 @@ from dashboard.robot_dashboard.corridor_walls import IRWallNavigation, load_corr
 def create_robot(params, width, bend_scale=1.0):
     if not math.isfinite(width) or not .30 <= width <= .6:
         raise ValueError('Test corridor width must be between 0.30 and 0.60 meters.')
-    config = json.loads((ROOT / 'reference/b91_course_settings.json').read_text())
+    config = json.loads((ROOT / 'reference/course_settings.json').read_text())
     if width == config['corridor']['clear_width_m'] and bend_scale == 1.0:
         return Robot(params=params, ramp=True)
     root = E.parse(ROOT / 'models/robot_b10_course.xml').getroot()

@@ -25,7 +25,7 @@ class Walking:
         if crest_position not in ('first', 'last'):
             raise ValueError('Crest position must be first or last.')
         self.crest_position = crest_position
-        with (ROOT / 'reference/b91_gait.toml').open('rb') as stream:
+        with (ROOT / 'reference/gait.toml').open('rb') as stream:
             self.params = tomllib.load(stream)
         self.active = False
         self.session = self.sequence = 0
@@ -105,7 +105,7 @@ class Walking:
         if profile not in PROFILES:
             raise ValueError('Unknown walking profile.')
         self.camera_settings = load_camera_scan_settings()
-        with (ROOT / 'reference/b91_gait.toml').open('rb') as stream:
+        with (ROOT / 'reference/gait.toml').open('rb') as stream:
             self.params = tomllib.load(stream)
         self.base_params = dict(self.params)
         return self.controller_settings(profile, self.params)

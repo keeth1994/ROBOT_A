@@ -455,7 +455,7 @@ def main():
         E.SubElement(sensors, "rangefinder", name=s["name"], site=s["name"] + "_site")
     E.SubElement(sensors, "jointpos", name="camera_tilt_angle", joint="camera_cradle")
     # Convert diagonal camera FOV to vertical FOV.
-    navigation = json.loads((ref / "b91_navigation.json").read_text())
+    navigation = json.loads((ref / "navigation.json").read_text())
     camera_pitch = np.radians(cfg["camera"]["pitch_deg"])
     E.SubElement(
         bodies["camera_cradle"],
@@ -470,9 +470,9 @@ def main():
         ROOT / "models/robot_b10.xml", encoding="utf-8", xml_declaration=True
     )
     terrain = build_course(
-        asset, wb, json.loads((ref / "b91_course_settings.json").read_text())
+        asset, wb, json.loads((ref / "course_settings.json").read_text())
     )
-    (ref / "b91_course.json").write_text(json.dumps(terrain, indent=2))
+    (ref / "course.json").write_text(json.dumps(terrain, indent=2))
     E.indent(xml)
     E.ElementTree(xml).write(
         ROOT / "models/robot_b10_course.xml", encoding="utf-8", xml_declaration=True

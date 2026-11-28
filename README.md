@@ -29,7 +29,7 @@ python -m pip install -r requirements.txt -r servo_calibration/requirements.txt
 | Model checks | `python robot.py check b10` |
 
 - Dashboard: http://127.0.0.1:8765
-- Gait settings: `reference/b91_gait.toml` (dashboard and simulation)
+- Gait settings: `reference/gait.toml` (dashboard and simulation)
 - Generated reports and recordings: `results/` (ignored by Git)
 
 ## Calibration and firmware

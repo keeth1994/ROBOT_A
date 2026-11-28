@@ -12,7 +12,7 @@ from robot.paths import ROOT
 
 
 SETTINGS = load_camera_scan_settings()
-CONFIG = json.loads((ROOT / 'reference/b91_navigation.json').read_text())
+CONFIG = json.loads((ROOT / 'reference/navigation.json').read_text())
 FORWARD, BACKWARD = SETTINGS['forward_deg'], SETTINGS['backward_deg']
 
 

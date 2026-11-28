@@ -14,7 +14,7 @@ LEGS = ["FL", "RL", "FR", "RR"]
 
 def load_gait_parameters(path=None):
     """Load gait settings from TOML or JSON."""
-    path = Path(path) if path is not None else ROOT / "reference/b91_gait.toml"
+    path = Path(path) if path is not None else ROOT / "reference/gait.toml"
     if path.suffix == ".toml":
         with path.open("rb") as stream:
             return tomllib.load(stream)
@@ -43,7 +43,7 @@ class Robot:
         self.da = self.m.jnt_dofadr[js]
         self.joint_ranges = self.m.jnt_range[js].copy()
         self.course = (
-            json.loads((ROOT / "reference/b91_course.json").read_text()) if ramp else None
+            json.loads((ROOT / "reference/course.json").read_text()) if ramp else None
         )
         self.ai = [self.m.actuator(n).id for n in self.names]
         ratings = np.array([servo_properties(cfg, n) for n in self.names])
@@ -145,7 +145,7 @@ def evaluate(p=None, seconds=15, walk=True, ramp=False, initial_y_m=0.0, initial
         raise ValueError("Evaluation duration must exceed the 2-second settling period")
     if find_corridor and (not ramp or not walk):
         raise ValueError('Corridor search needs a ramp course and walking enabled.')
-    terrain = json.loads((ROOT / "reference/b91_course.json").read_text())
+    terrain = json.loads((ROOT / "reference/course.json").read_text())
     surfaces = terrain.get("surface_geoms", terrain["required_surfaces"])
     obstacles = terrain["obstacle_geoms"]
     r = Robot(p, ramp, find_corridor=find_corridor)
@@ -296,7 +296,7 @@ def main():
             raise SystemExit(1)
         return
     r = Robot(p, args.ramp, find_corridor=args.find_corridor)
-    course = json.loads((ROOT / "reference/b91_course.json").read_text())
+    course = json.loads((ROOT / "reference/course.json").read_text())
     progress = CourseProgress(r.m, course) if args.ramp else None
     if args.render:
         from PIL import Image

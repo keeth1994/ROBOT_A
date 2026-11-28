@@ -13,7 +13,7 @@ from robot.navigation.camera_scan import RampScanNavigation
 
 class CourseNavigation:
     def __init__(self, started, use_camera=True, use_imu=True, scan_ramp=False):
-        config = json.loads((ROOT / 'reference/b91_navigation.json').read_text())
+        config = json.loads((ROOT / 'reference/navigation.json').read_text())
         config.update(json.loads((ROOT / 'dashboard/navigation.json').read_text()))
         self.camera_calibration = load_camera_scan_settings()
         self.scan_ramp = scan_ramp and use_camera
