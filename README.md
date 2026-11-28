@@ -23,7 +23,8 @@ python -m pip install -r requirements.txt -r servo_calibration/requirements.txt
 |---|---|
 | Dashboard | `python dashboard/run.py` |
 | Servo calibration | `python servo_calibration/gui.py` |
-| Course simulation | `python robot.py walk --ramp --find-corridor` or `.\start.ps1` |
+| Ramp in simulation | `python robot.py walk --ramp` |
+| Full course in simulation | `python robot.py walk --ramp --find-corridor` |
 | Simulation options | `python robot.py walk --help` |
 | Model checks | `python robot.py check b10` |
 

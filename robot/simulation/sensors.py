@@ -1,13 +1,12 @@
 import math
 import mujoco
-from robot.navigation.debug import navigation_debug_image, navigation_status
+from robot.navigation.debug import navigation_debug_image
 
 
 class SensorOverlay:
     def __init__(self, robot, viewer):
         self.robot = robot
         self.viewer = viewer
-        self.renderer = None if robot.navigation else mujoco.Renderer(robot.m, height=240, width=320)
         self.options = mujoco.MjvOption()
         self.options.geomgroup[3] = 0
         self.options.sitegroup[:] = 0
@@ -18,18 +17,16 @@ class SensorOverlay:
         if now < self.next_frame:
             return
         self.next_frame = now + 1 / 15
-        if self.robot.navigation:
-            search = self.robot.navigation.search
-            panel = (search.debug_image() if search else
-                     navigation_debug_image(self.robot.navigation.estimate, self.robot.d.time))
-            self.viewer.set_images((mujoco.MjrRect(10, 10, panel.shape[1], panel.shape[0]), panel))
+        control = self.robot.dashboard_control
+        navigation = control.walking.navigation
+        if control.walking.profile == 'corridor_search':
+            panel = navigation.debug_image()
+        elif control.walking.profile == 'course':
+            panel = navigation_debug_image(navigation.estimate, self.robot.d.time)
         else:
-            self.renderer.update_scene(
-                self.robot.d, camera="project_camera", scene_option=self.options
-            )
-            self.viewer.set_images((
-                mujoco.MjrRect(10, 10, 320, 240), self.renderer.render()
-            ))
+            control.renderer.update_scene(self.robot.d, camera="project_camera", scene_option=self.options)
+            panel = control.renderer.render()
+        self.viewer.set_images((mujoco.MjrRect(10, 10, panel.shape[1], panel.shape[0]), panel))
         acceleration = self.robot.d.sensor("imu_acceleration").data
         gyro = self.robot.d.sensor("imu_angular_velocity").data
         vector = lambda values: "  ".join(f"{v:+8.3f}" for v in values)
@@ -40,15 +37,14 @@ class SensorOverlay:
             f"{distance * 100:.1f}" if math.isfinite(distance) else "out of range"
             for distance in self.robot.ir_distances_m
         )
-        if self.robot.navigation:
-            search = self.robot.navigation.search
-            n = search.estimate if search else self.robot.navigation.estimate
+        if navigation:
+            n = navigation.estimate
             labels += "\nEstimated heading (deg)\nEstimated lateral (mm)\nCamera age (s)"
-            seen = self.robot.navigation.camera_frame[1] if search else n.last_seen
+            seen = control.camera_frame[1] if control.camera_frame else None
             age = self.robot.d.time - seen if seen is not None else float('inf')
             values += f"\n{math.degrees(n.heading):+.2f}\n{n.lateral * 1000:+.1f}\n{age:.2f}"
             labels += "\nNavigation status"
-            values += "\n" + (search.reason if search else navigation_status(n, self.robot.d.time)[0])
+            values += "\n" + control.walking.message
         self.viewer.set_texts((
             mujoco.mjtFontScale.mjFONTSCALE_100,
             mujoco.mjtGridPos.mjGRID_TOPRIGHT,
@@ -57,5 +53,4 @@ class SensorOverlay:
         ))
 
     def close(self):
-        if self.renderer:
-            self.renderer.close()
+        pass

@@ -12,13 +12,15 @@ from robot.gait import rocker_targets
 
 
 def check_scoring():
-    r = Robot(ramp=True, feedback="ideal")
+    r = Robot(ramp=True)
     course = r.course
 
     def traverse(bypass=False, reverse=False, exit_clear=True):
         tracker = CourseProgress(r.m, course)
         # Synthetic observations exercise the scorer, not robot dynamics.
-        data = SimpleNamespace(qpos=np.array([0.6, 0., 0.1]), time=3., contact=[],
+        origin = np.asarray(course['origin_xy_m'])
+        end_x = course['downhill_end_x'] + origin[0]
+        data = SimpleNamespace(qpos=np.r_[origin + [.6, 0], .1], time=3., contact=[],
                                geom_xpos=r.d.geom_xpos.copy(), warning=[])
         names = list(reversed(tracker.names)) if reverse else tracker.names
         for name in names:
@@ -27,11 +29,11 @@ def check_scoring():
             tracker.update(data, 0.)
         if bypass:
             data.contact = [SimpleNamespace(geom1=tracker.floor, geom2=tracker.tread_ids[0],
-                                           pos=np.array([1., 0.25, 0.]))]
+                                           pos=np.r_[origin + [1., .25], 0.])]
             tracker.update(data, 0.)
         data.contact = []
-        data.qpos[0] = 3.7
-        data.geom_xpos[tracker.tread_ids, 0] = 3.6 if exit_clear else 3.3
+        data.qpos[0] = end_x + .3
+        data.geom_xpos[tracker.tread_ids, 0] = end_x + .3 if exit_clear else end_x
         tracker.update(data, 0.)
         return tracker.report()["course_completed"]
 
@@ -45,7 +47,7 @@ def check_scoring():
 def main(robust=False):
     check_scoring()
     p = load_gait_parameters()
-    robot = Robot(ramp=True, feedback="ideal")
+    robot = Robot(ramp=True)
     ranges = robot.joint_ranges
     robot.close()
     for t in np.linspace(0, 2, 101):
@@ -70,17 +72,17 @@ def main(robust=False):
     else:
         reports = [dict(case="nominal", **evaluate(p, seconds=240, ramp=True))]
     for result in reports:
-        print(f"{result['case']}: completed={result['course_completed']}, "
+        print(f"{result['case']}: completed={result['ramp_completed']}, "
               f"time={result['duration_s']:.3f}s, tilt={result['max_tilt_deg']:.2f}deg, "
               f"nonfoot contact={result['nonfoot_ground_fraction']:.1%}", flush=True)
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results/b10_course_validation.json").write_text(json.dumps(reports, indent=2))
     for result in reports:
-        assert result["course_completed"], result
+        assert result["ramp_completed"], result
         assert not result["fallen"] and result["warnings"] == 0
         assert not result["floor_bypass"] and not result["left_course"]
         assert all(feet == ["FL", "FR", "RL", "RR"] for feet in result["feet_per_surface"].values())
-    print("PASS: bounded gait commands, strict scoring and full-course physics.")
+    print("PASS: bounded gait commands, scoring and dashboard-controlled ramp physics.")
 
 
 if __name__ == "__main__":

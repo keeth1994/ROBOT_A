@@ -34,8 +34,9 @@ class Recording:
         draw = ImageDraw.Draw(frame)
         draw.rectangle((0, 0, 960, 38), fill=(20, 25, 30))
         status = "COMPLETE" if progress and progress.completed_at else "SIMULATION | 2x playback"
-        if robot.navigation and robot.navigation.search:
-            status = 'CORRIDOR SEARCH | ' + robot.navigation.search.stage
+        control = robot.dashboard_control
+        if control.walking.profile == 'corridor_search':
+            status = 'CORRIDOR SEARCH | ' + control.walking.navigation.stage
         draw.text((12, 8), f"B10 | {robot.d.time:.1f} s | {status}", fill="white", font=self.font)
         if progress:
             c = progress.course

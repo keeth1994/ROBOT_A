@@ -96,6 +96,15 @@ class CorridorIRTurnTests(unittest.TestCase):
             self.frame(nav, 2.1, readings=(750, 100))
             self.assertEqual(nav.speed, 1, stage)
 
+    def test_turn_keeps_an_angled_entrance_heading(self):
+        for start in (0, 2.8, -2.8):
+            nav = self.navigation()
+            nav.search_heading = start
+            observed = start + math.pi + math.radians(15)
+            nav.wall_heading = observed
+            nav.acquire_wall(1, .23, 2)
+            self.assertAlmostEqual(nav.wall_heading, observed)
+
     def test_entry_stops_and_finishes_after_both_walls_are_seen_for_three_seconds(self):
         nav = self.navigation()
         nav.stage = 'enter'
@@ -296,9 +305,9 @@ class CorridorIRTurnTests(unittest.TestCase):
         for side, sign in ((0, -1), (1, 1)):
             nav = self.navigation()
             nav.wall_heading = -sign * math.pi / 2
-            nav.acquire_wall(side, .24, 2)
+            nav.acquire_wall(side, .13, 2)
             commands = []
-            for distance in (.20, .24, .28):
+            for distance in (.10, .13, .16):
                 ranges = [1., 1.]
                 ranges[side] = distance
                 nav.turn_at_wall(2.1, np.array(ranges))
@@ -306,15 +315,15 @@ class CorridorIRTurnTests(unittest.TestCase):
             self.assertLess(commands[0], commands[1])
             self.assertLess(commands[1], commands[2])
 
-    def test_entry_follows_either_wall_at_twenty_four_cm(self):
+    def test_entry_follows_either_wall_at_thirteen_cm(self):
         for side, sign in ((0, -1), (1, 1)):
             nav = self.navigation()
             nav.acquire_wall(side, .24, 2)
-            for distance in (.20, .24, .28):
+            for distance in (.10, .13, .16):
                 ranges = np.ones(2)
                 ranges[side] = distance
                 self.assertTrue(nav.follow_wall(2.1, ranges))
-                self.assertAlmostEqual(nav.estimate.lateral, sign * (distance - .24))
+                self.assertAlmostEqual(nav.estimate.lateral, sign * (distance - .13))
 
     def test_brief_loss_uses_the_last_wall_point_to_complete_the_turn(self):
         nav = self.navigation()

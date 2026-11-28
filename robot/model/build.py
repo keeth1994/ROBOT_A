@@ -141,6 +141,7 @@ def main():
     records = neutral_records(export["bodies"], cfg)
     masscfg = json.loads((ref / "b10_mass.json").read_text())
     exclude_camera_mass = masscfg.get("exclude_camera_mass", False)
+    rubber_treads_enabled = masscfg.get("rubber_treads_enabled", True)
     xml = E.Element("mujoco", model=export["revision"] + " CAD transfer")
     E.SubElement(
         xml,
@@ -279,6 +280,9 @@ def main():
         mass = masscfg["fixed_mass_kg"].get(
             kind, r["volume_m3"] * masscfg["density_kg_m3"].get(kind, 1240)
         )
+        enabled = kind != "rubber" or rubber_treads_enabled
+        if not enabled:
+            mass = 0
         if kind == "servo" and n.startswith("Camera "):
             mass = cfg["servos"]["Parallax"]["mass_kg"]
         elif kind == "servo":
@@ -290,7 +294,7 @@ def main():
         groups[g].append((simulated_mass, np.array(r["com_m"]), np.array(r["unit_inertia_m2"])))
         audit.append(
             dict(component=n, link=g, kind=kind, mass_kg=mass, volume_m3=r["volume_m3"],
-                 camera_assembly=is_camera)
+                 camera_assembly=is_camera, enabled=enabled)
         )
         if kind == "servo":
             joint = n[:2] + ("_pitch" if "pitch servo" in n else "_yaw")
@@ -314,12 +318,14 @@ def main():
             "geom",
             type="mesh",
             mesh=name,
-            rgba=colors.get(kind, ".2 .5 .3 1"),
+            rgba=colors.get(kind, ".2 .5 .3 1") if enabled else "0 0 0 0",
             contype="0",
             conaffinity="0",
             group="1",
             mass="0",
         )
+        if not enabled:
+            continue
         # Small parts keep their mass and appearance, but do not collide.
         if kind in ["steel", "horn", "bearing4", "bearing6"] or any(
             k in n for k in ["spacer", "spacing tube", "yaw driver"]
@@ -478,6 +484,8 @@ def main():
         cad_bodies=len(records),
         simulated_bodies=len(audit),
         excluded_components=[],
+        disabled_components=[part["component"] for part in audit if not part["enabled"]],
+        rubber_treads_enabled=rubber_treads_enabled,
         collision_hulls=collision_count,
         total_mass_kg=measured_mass - (camera_mass if exclude_camera_mass else 0) + numerical_mass,
         reference_total_mass_kg=measured_mass,

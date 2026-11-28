@@ -25,7 +25,7 @@ CASES = {
 
 
 def evaluate(case='side', seconds=300, output=None, observer=None):
-    robot = Robot(ramp=True, feedback='sensors')
+    robot = Robot(ramp=True)
     samples, transitions = [], []
     collision = False
     max_tilt = 0.0
@@ -34,8 +34,8 @@ def evaluate(case='side', seconds=300, output=None, observer=None):
         robot.d.qpos[:2] = [x, y]
         robot.d.qpos[3:7] = [math.cos(yaw / 2), 0, 0, math.sin(yaw / 2)]
         mujoco.mj_forward(robot.m, robot.d)
-        robot.navigation.begin_corridor_search(0)
-        search = robot.navigation.search
+        robot.dashboard_control.start_profile('corridor_search')
+        search = robot.dashboard_control.walking.navigation
         wall_ids = {i for i in range(robot.m.ngeom)
                     if 'corridor_wall' in (robot.m.geom(i).name or '')}
         previous_stage = None

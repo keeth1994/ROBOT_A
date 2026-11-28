@@ -7,10 +7,7 @@ import numpy as np
 import mujoco
 from robot.paths import ROOT
 from robot import servo_properties
-from robot.model.course import local_points
-from robot.simulation.progress import CourseProgress, corridor_entry_score
-from robot.gait import RAMP_SPEED_SCALE, rocker_targets
-from robot.navigation.camera_calibration import load_camera_scan_settings
+from robot.simulation.progress import CourseProgress, foot_geometries
 
 LEGS = ["FL", "RL", "FR", "RR"]
 
@@ -25,11 +22,9 @@ def load_gait_parameters(path=None):
 
 
 class Robot:
-    def __init__(self, params=None, ramp=False, feedback="sensors", model_path=None):
-        if feedback not in ("sensors", "ideal"):
-            raise ValueError("feedback must be sensors or ideal")
-        self.feedback = feedback
-        self.navigation = None
+    def __init__(self, params=None, ramp=False, model_path=None, find_corridor=False):
+        self.dashboard_control = None
+        self.find_corridor = find_corridor
         self.p = load_gait_parameters() | (params or {})
         self.m = mujoco.MjModel.from_xml_path(
             str(model_path or ROOT / "models" / ("robot_b10_course.xml" if ramp else "robot_b10.xml"))
@@ -37,8 +32,6 @@ class Robot:
         self.d = mujoco.MjData(self.m)
         cfg = json.loads((ROOT / "reference/b10_kinematics.json").read_text())
         self.revision = cfg["cad_revision"]
-        self.camera_scan = load_camera_scan_settings()
-        self.scan_enabled = bool(ramp and feedback == "sensors" and self.camera_scan["enabled"])
         self.camera_qa = self.m.joint("camera_cradle").qposadr[0]
         self.camera_da = self.m.joint("camera_cradle").dofadr[0]
         self.camera_actuator = self.m.actuator("camera_tilt").id
@@ -52,7 +45,6 @@ class Robot:
         self.course = (
             json.loads((ROOT / "reference/b91_course.json").read_text()) if ramp else None
         )
-        self.ramp_offset_right = json.loads((ROOT / 'reference/b91_navigation.json').read_text())['ramp_offset_right_m']
         self.ai = [self.m.actuator(n).id for n in self.names]
         ratings = np.array([servo_properties(cfg, n) for n in self.names])
         self.limit = ratings[:, 0]
@@ -74,12 +66,9 @@ class Robot:
 
     def reset(self):
         mujoco.mj_resetData(self.m, self.d)
+        if self.course:
+            self.d.qpos[:2] = self.course.get("start_xy_m", [0, 0])
         self.d.qpos[self.qa[1::2]] = self.p["pitch_stance"]
-        if self.scan_enabled:
-            angle = math.radians(self.camera_scan["forward_deg"])
-            for name, ratio in [("camera_cradle", 1), ("camera_input", -.5),
-                                ("upper_rocker", -.5), ("camera_link", .5)]:
-                self.d.qpos[self.m.joint(name).qposadr[0]] = angle * ratio
         mujoco.mj_forward(self.m, self.d)
         self.target = np.tile([0.0, self.p["pitch_stance"]], 4)
         self.command_target = self.target.copy()
@@ -87,66 +76,21 @@ class Robot:
         self.next_command_time = 0.0
         self.next_ir_time = 0.0
         self.ir_distances_m = np.full(2, np.nan)
-        self.gait_time_origin = 2.0
-        self.search_gait_time = self.search_active_time = 0.0
         self._sample_ir()
-        if self.navigation:
-            self.navigation.close()
-        if self.feedback == "sensors" and self.course:
-            from robot.simulation.navigation import SimNavigation
-            self.navigation = SimNavigation(self.m, self.camera_scan if self.scan_enabled else None)
+        from robot.simulation.dashboard_control import DashboardControl
+        if self.dashboard_control:
+            self.dashboard_control.close()
+        self.dashboard_control = DashboardControl(self)
 
     def close(self):
-        if self.navigation:
-            self.navigation.close()
-            self.navigation = None
+        if self.dashboard_control:
+            self.dashboard_control.close()
+            self.dashboard_control = None
 
     def step(self, walk=True):
-        t = self.d.time - 2
-        p = self.p
-        self.target = np.tile([0.0, p["pitch_stance"]], 4)
-        sensor_errors = self.navigation.update(self.d) if self.navigation else None
-        if self.navigation and self.navigation.search:
-            search = self.navigation.search
-            if walk and self.navigation.search_ready:
-                self.search_gait_time += self.m.opt.timestep * search.speed
-                self.search_active_time += self.m.opt.timestep
-                params = p | self.navigation.search_gait_settings
-                heading, lateral = sensor_errors
-                self.target = rocker_targets(params, self.search_active_time, self.search_gait_time,
-                                             heading, lateral, self.joint_ranges, search.forward)
-            else:
-                self.target = self.command_target
-            self.step_targets(self.target)
-            return
-        if walk and t > 0 and self.navigation and not self.navigation.estimate.ready(self.d.time):
-            if self.scan_enabled:
-                self.navigation.estimate.walking = False
-            self.gait_time_origin += self.m.opt.timestep
-            self.step_targets(self.command_target)
-            return
-        if walk and t > 0:
-            if self.navigation:
-                heading, lateral = sensor_errors
-            else:
-                R = self.d.xmat[self.m.body("platform").id].reshape(3, 3)
-                heading = math.atan2(R[1, 0], R[0, 0])
-                # This mode uses the actual simulation position.
-                lateral = self.d.qpos[1]
-                if self.course:
-                    lateral = local_points(self.d.qpos[:3], self.course)[1] + self.ramp_offset_right
-                    heading -= math.radians(self.course["yaw_deg"])
-                    heading = math.atan2(math.sin(heading), math.cos(heading))
-            pace = RAMP_SPEED_SCALE if self.course else 1.0
-            self.target = rocker_targets(
-                p, t * pace, (self.d.time - self.gait_time_origin) * pace,
-                heading, lateral, self.joint_ranges,
-            )
-        if self.navigation and self.scan_enabled:
-            self.navigation.estimate.walking = bool(walk and t > 0 and self.navigation.estimate.ready(self.d.time))
-        self.step_targets(self.target)
+        self.dashboard_control.step(walk)
 
-    def step_targets(self, target):
+    def step_targets(self, target, *, camera_target=None):
         self.target = np.asarray(target, dtype=float).copy()
         p = self.p
         if self.target.shape != (8,) or not np.isfinite(self.target).all():
@@ -164,10 +108,8 @@ class Robot:
         )
         self.torque = np.clip(req, -available, available)
         self.d.ctrl[self.ai] = self.torque
-        camera_target = 0
-        if self.scan_enabled and not (self.navigation and self.navigation.search):
-            camera_target = (self.navigation.estimate.camera_target(self.d.time) if self.navigation else
-                             math.radians(self.camera_scan["forward_deg"]))
+        if camera_target is None:
+            camera_target = 0
         velocity = self.d.qvel[self.camera_da]
         # Apply camera servo damping through the joint.
         requested = 2.3 * (camera_target - self.d.qpos[self.camera_qa])
@@ -198,21 +140,22 @@ class Robot:
 
 
 def evaluate(p=None, seconds=15, walk=True, ramp=False, initial_y_m=0.0, initial_yaw_rad=0.0,
-             observer=None, feedback="sensors", find_corridor=False):
+             observer=None, find_corridor=False):
     if not math.isfinite(seconds) or seconds <= 2:
         raise ValueError("Evaluation duration must exceed the 2-second settling period")
-    if find_corridor and (not ramp or feedback != 'sensors' or not walk):
-        raise ValueError('Corridor search needs --ramp, sensor feedback and walking enabled.')
+    if find_corridor and (not ramp or not walk):
+        raise ValueError('Corridor search needs a ramp course and walking enabled.')
     terrain = json.loads((ROOT / "reference/b91_course.json").read_text())
     surfaces = terrain.get("surface_geoms", terrain["required_surfaces"])
     obstacles = terrain["obstacle_geoms"]
-    r = Robot(p, ramp, feedback)
+    r = Robot(p, ramp, find_corridor=find_corridor)
     try:
         if initial_y_m or initial_yaw_rad:
-            r.d.qpos[1] = initial_y_m
+            r.d.qpos[1] += initial_y_m
             r.d.qpos[3:7] = [math.cos(initial_yaw_rad / 2), 0, 0, math.sin(initial_yaw_rad / 2)]
             mujoco.mj_forward(r.m, r.d)
         progress = CourseProgress(r.m, terrain) if ramp else None
+        feet = foot_geometries(r.m)
         start = None
         tilt = 0
         sat = 0
@@ -229,7 +172,7 @@ def evaluate(p=None, seconds=15, walk=True, ramp=False, initial_y_m=0.0, initial
                 tilt = max(tilt, r.tilt())
                 sat += int(np.count_nonzero(np.abs(r.torque) > 0.95 * r.limit))
                 n += 1
-                if progress and progress.completed_at is None:
+                if progress and progress.completed_at is None and not r.dashboard_control.ramp_completed:
                     progress.update(r.d, r.tilt())
                 for c in r.d.contact:
                     if find_corridor and (c.geom1 in wall_ids or c.geom2 in wall_ids):
@@ -241,7 +184,7 @@ def evaluate(p=None, seconds=15, walk=True, ramp=False, initial_y_m=0.0, initial
                     if any(x in surfaces for x in names):
                         rampcontact = True
                     if any(x in (["floor"] + obstacles) for x in names) and not any(
-                        "_tread_" in x for x in names
+                        int(g) in feet for g in (c.geom1, c.geom2)
                     ):
                         bad += 1
                         break
@@ -249,15 +192,12 @@ def evaluate(p=None, seconds=15, walk=True, ramp=False, initial_y_m=0.0, initial
                 raise RuntimeError("Non-finite physics state")
             if observer:
                 observer(r, progress)
-            if find_corridor and (corridor_collision or r.tilt() > 45):
+            if r.dashboard_control and not r.dashboard_control.walking.active:
                 break
-            if progress and progress.completed_at is not None:
-                if not find_corridor:
-                    break
-                if r.navigation.search is None:
-                    r.navigation.begin_corridor_search(r.d.time)
-                if r.navigation.search.finished:
-                    break
+            if find_corridor and r.tilt() > 45:
+                break
+            if progress and progress.completed_at is not None and not find_corridor:
+                break
         delta = r.d.qpos[:3] - start
         result = dict(
             revision=r.revision,
@@ -279,19 +219,22 @@ def evaluate(p=None, seconds=15, walk=True, ramp=False, initial_y_m=0.0, initial
             total_mass_kg=float(sum(r.m.body_mass)),
             torque_limits_Nm=r.limit.tolist(),
             warnings=int(sum(w.number for w in r.d.warning)),
-            feedback_source="RGB camera + accelerometer/gyro" if r.navigation else "ideal simulator heading and lateral position",
-            navigation=r.navigation.estimate.report() if r.navigation else None,
+            feedback_source="Dashboard controller with simulated camera, IMU and IR",
+            navigation=(r.dashboard_control.walking.navigation.report()
+                        if r.dashboard_control.walking.navigation else None),
         )
         if progress:
             result.update(progress.report())
+        control = r.dashboard_control
+        result['controller_stop_reason'] = control.walking.message
+        result['ramp_completed'] = control.ramp_completed
         if find_corridor:
-            search = r.navigation.search
-            score = corridor_entry_score(r.m, r.d, terrain)
-            result['corridor_search'] = search.report() if search else None
-            result['corridor_entry'] = score
+            result['corridor_search'] = (control.search_report or
+                                         (control.walking.navigation.report()
+                                          if control.walking.profile == 'corridor_search' else None))
+            result['corridor_found'] = bool(control.search_report and control.search_report['succeeded'])
+            result['corridor_completed'] = control.corridor_completed
             result['corridor_collision'] = corridor_collision
-            result['corridor_found'] = bool(search and search.succeeded and score['inside_and_centered']
-                                           and not corridor_collision and tilt <= 45)
             result['final_position_m'] = r.d.qpos[:3].tolist()
         return result
     finally:
@@ -302,12 +245,10 @@ def main():
     ap = argparse.ArgumentParser(epilog="For the IR corridor, run: python robot.py walk --corridor")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--hold", action="store_true")
-    ap.add_argument("--feedback", choices=("sensors", "ideal"), default="sensors",
-                    help="ramp navigation source (default: camera and IMU)")
     ap.add_argument("--ramp", action="store_true")
     ap.add_argument('--find-corridor', action='store_true',
-                    help='Continue after the ramp, find the corridor with camera/IMU/IR, and stop centered')
-    ap.add_argument("--seconds", type=float, help="duration (default: 300 with search, 240 on ramp, 20 on flat)")
+                    help='Continue after the ramp, search for the corridor and walk through it')
+    ap.add_argument("--seconds", type=float, help="duration (default: 650 with search, 240 on ramp, 20 on flat)")
     ap.add_argument('--speed', type=float, default=1.0,
                     help='Viewer speed multiplier (default: 1; use 2 for twice real time)')
     ap.add_argument("--render")
@@ -324,10 +265,10 @@ def main():
         ap.error("Choose either --video or --render")
     if args.sensors and (args.test or args.video or args.render):
         ap.error("--sensors requires the interactive simulation")
-    if args.find_corridor and (not args.ramp or args.feedback != 'sensors' or args.hold or args.render):
-        ap.error('--find-corridor needs --ramp, sensor feedback and walking enabled')
+    if args.find_corridor and (not args.ramp or args.hold or args.render):
+        ap.error('--find-corridor needs --ramp and walking enabled')
     if args.seconds is None:
-        args.seconds = 300 if args.find_corridor else 240 if args.ramp else 20
+        args.seconds = 650 if args.find_corridor else 240 if args.ramp else 20
     try:
         p = load_gait_parameters(args.params)
     except (OSError, ValueError) as error:
@@ -339,7 +280,7 @@ def main():
             recording = Recording(Path(args.video))
         try:
             result = evaluate(p, args.seconds, not args.hold, args.ramp, observer=recording,
-                              feedback=args.feedback, find_corridor=args.find_corridor)
+                              find_corridor=args.find_corridor)
         finally:
             if recording:
                 recording.close()
@@ -349,12 +290,12 @@ def main():
         (ROOT / "results" / f"{name}.json").write_text(json.dumps(result, indent=2))
         print(f"Simulation finished at {result['duration_s']:.1f}s. Fallen: {result['fallen']}. Warnings: {result['warnings']}.")
         print(f"Results: results/{name}.json")
-        if args.ramp and not args.hold and not result["course_completed"]:
+        if args.ramp and not args.hold and not result["ramp_completed"]:
             raise SystemExit(1)
-        if args.find_corridor and not result['corridor_found']:
+        if args.find_corridor and not result['corridor_completed']:
             raise SystemExit(1)
         return
-    r = Robot(p, args.ramp, args.feedback)
+    r = Robot(p, args.ramp, find_corridor=args.find_corridor)
     course = json.loads((ROOT / "reference/b91_course.json").read_text())
     progress = CourseProgress(r.m, course) if args.ramp else None
     if args.render:
@@ -364,7 +305,7 @@ def main():
             r.step(False)
         renderer = mujoco.Renderer(r.m, height=900, width=1280)
         cam = mujoco.MjvCamera()
-        cam.lookat[:] = [0, 0, 0.08]
+        cam.lookat[:] = r.d.qpos[:3]
         cam.distance = 0.6
         cam.azimuth = 135
         cam.elevation = -25
@@ -394,21 +335,12 @@ def main():
             next_frame = 0.0
             while v.is_running():
                 t = time.perf_counter()
-                search = r.navigation.search if r.navigation else None
-                finished = (search.finished if search else bool(progress and progress.completed_at is not None))
+                finished = not r.dashboard_control.walking.active
                 advancing = r.d.time < args.seconds and not finished
                 if advancing:
                     r.step(not args.hold)
-                    if progress and progress.completed_at is None:
+                    if progress and progress.completed_at is None and not r.dashboard_control.ramp_completed:
                         progress.update(r.d, r.tilt())
-                        if progress.completed_at is not None:
-                            if args.find_corridor:
-                                r.navigation.begin_corridor_search(r.d.time)
-                                print(f'Ramp finished at {r.d.time:.2f}s. Searching for the corridor.')
-                            else:
-                                print(f"Course finished at {progress.completed_at:.2f}s. Simulation paused.")
-                    if search and search.finished:
-                        print(search.reason)
                 if r.d.time >= next_frame or not advancing:
                     if not args.ramp:
                         v.cam.lookat[:2] = r.d.qpos[:2]

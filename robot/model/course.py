@@ -179,6 +179,9 @@ def build_course(asset, world, cfg):
         for side in [-1, 1]:
             inner = pts + side * widths[:, None] / 2 * miters
             outer = pts + side * (widths[:, None] / 2 + t) * miters
+            offset = corridor.get("wall_end_offsets_m", {}).get(str(side), [0, 0])
+            inner[-1] += offset
+            outer[-1] += offset
             for j in range(len(pts) - 1):
                 polygon = [inner[j], inner[j + 1], outer[j + 1], outer[j]]
                 verts = [[p[0], p[1], z] for p in polygon for z in [0, h]]
@@ -193,6 +196,8 @@ def build_course(asset, world, cfg):
         width_m=width,
         origin_xy_m=cfg["origin_xy_m"],
         yaw_deg=cfg["yaw_deg"],
+        start_xy_m=cfg.get("start_xy_m", [0, 0]),
+        crest_position=cfg.get("crest_position", "first"),
         approach_end_x=float(profile[0, 0]),
         downhill_end_x=float(profile[-1, 0]),
         success_base_x=float(profile[-1, 0] + 0.15),

@@ -5,6 +5,12 @@ import numpy as np
 from robot.model.course import local_points
 
 
+def foot_geometries(model):
+    bodies = {model.body(leg + '_pitch').id: leg for leg in ('FL', 'FR', 'RL', 'RR')}
+    return {i: bodies[int(model.geom_bodyid[i])] for i in range(model.ngeom)
+            if model.geom_group[i] == 3 and int(model.geom_bodyid[i]) in bodies}
+
+
 def corridor_entry_score(model, data, course):
     """Check corridor entry using simulation positions."""
     corridor = course['corridor']
@@ -33,11 +39,7 @@ class CourseProgress:
         surfaces = course.get("surface_geoms", {name: name for name in self.names})
         self.surface_ids = {model.geom(geom).id: name for geom, name in surfaces.items()}
         self.floor = model.geom("floor").id
-        self.feet = {
-            i: model.geom(i).name[:2]
-            for i in range(model.ngeom)
-            if "_tread_" in (model.geom(i).name or "")
-        }
+        self.feet = foot_geometries(model)
         self.tread_ids = np.array(list(self.feet))
         self.tread_radii = model.geom_rbound[self.tread_ids]
         self.visited = {name: set() for name in self.names}

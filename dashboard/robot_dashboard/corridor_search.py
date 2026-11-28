@@ -10,7 +10,7 @@ from .corridor import ir_readings
 from .navigation import CourseNavigation
 
 RAMP_CLEARANCE_M = .15
-ENTRY_WALL_DISTANCE_M = .24
+ENTRY_WALL_DISTANCE_M = .13
 
 
 def wall_view(rgb, preferred_side=None, camera_pitch=None, fovy_deg=None):
@@ -470,9 +470,10 @@ class CorridorSearch:
         self.wall_point = self.sensor_point(side, distance)
         self.wall_samples.clear()
         self.last_wall_seen = now
-        # The corridor leads back alongside the ramp.
         if self.search_heading is not None:
-            self.wall_heading = self.search_heading + math.pi
+            backward = self.search_heading + math.pi
+            if self.wall_heading is None or abs(angle_difference(self.wall_heading, backward)) > math.radians(35):
+                self.wall_heading = backward
         self.entry_heading = self.wall_heading
         angle = angle_difference(self.wall_heading, self.imu_heading)
         self.turn_direction = 1 if angle > 0 else -1

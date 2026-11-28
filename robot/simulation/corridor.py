@@ -27,7 +27,7 @@ def create_robot(params, width, bend_scale=1.0):
         raise ValueError('Test corridor width must be between 0.30 and 0.60 meters.')
     config = json.loads((ROOT / 'reference/b91_course_settings.json').read_text())
     if width == config['corridor']['clear_width_m'] and bend_scale == 1.0:
-        return Robot(params=params, ramp=True, feedback='ideal')
+        return Robot(params=params, ramp=True)
     root = E.parse(ROOT / 'models/robot_b10_course.xml').getroot()
     config['corridor']['clear_width_m'] = width
     for point in config['corridor']['centerline_xy_m']:
@@ -41,7 +41,7 @@ def create_robot(params, width, bend_scale=1.0):
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / 'corridor.xml'
         E.ElementTree(root).write(path)
-        robot = Robot(params=params, ramp=True, feedback='ideal', model_path=path)
+        robot = Robot(params=params, ramp=True, model_path=path)
         robot.course['corridor'] = config['corridor']
         return robot
 
@@ -66,10 +66,16 @@ def evaluate(seconds=360, offset=0, yaw=0, latency=.05, mismatch=0, noise=0,
         params['yaw_bias'] = yaw_bias
     robot = create_robot(params, width, bend_scale)
     try:
-        origin = robot.course['corridor']['origin_xy_m']
-        start_x = origin[0] - .15
-        robot.d.qpos[:2] = [start_x, origin[1] - offset]
-        angle = math.pi + yaw
+        corridor = robot.course['corridor']
+        centerline = np.asarray(corridor['centerline_xy_m']) + corridor['origin_xy_m']
+        if centerline[-1, 0] > centerline[0, 0]:
+            centerline = centerline[::-1]
+        direction = centerline[1] - centerline[0]
+        direction /= np.linalg.norm(direction)
+        normal = np.array([-direction[1], direction[0]])
+        robot.d.qpos[:2] = centerline[0] + .15 * direction - offset * normal
+        start_x = robot.d.qpos[0]
+        angle = math.atan2(direction[1], direction[0]) + yaw
         robot.d.qpos[3:7] = [math.cos(angle / 2), 0, 0, math.sin(angle / 2)]
         mujoco.mj_forward(robot.m, robot.d)
         nav = CorridorNavigation(0, balance_gain=balance_gain, rate_gain=rate_gain,
@@ -78,6 +84,8 @@ def evaluate(seconds=360, offset=0, yaw=0, latency=.05, mismatch=0, noise=0,
             sensor_positions = [robot.m.site(name + '_site').pos[:2].copy()
                                 for name in ('ir_left', 'ir_right')]
             nav = IRWallNavigation(0, **(corridor_settings['navigation'] | {'sensor_positions': sensor_positions}))
+        robot.dashboard_control.start_profile('corridor')
+        robot.dashboard_control.walking.navigation = nav
         imu = Navigation()
         queue = deque()
         next_sample = gait_time = active_time = 0.0
@@ -88,7 +96,6 @@ def evaluate(seconds=360, offset=0, yaw=0, latency=.05, mismatch=0, noise=0,
                     if 'corridor_wall' in (robot.m.geom(i).name or '')}
         if not wall_ids:
             raise ValueError('The course model has no corridor walls.')
-        centerline = np.asarray(robot.course['corridor']['centerline_xy_m']) + robot.course['corridor']['origin_xy_m']
         if target_x is None:
             target_x = float(centerline[-1, 0] - .2)
         max_offset = 0.0
