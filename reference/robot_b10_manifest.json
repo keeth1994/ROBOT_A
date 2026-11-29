@@ -20,11 +20,12 @@
   "total_mass_kg": 1.18,
   "reference_total_mass_kg": 1.18,
   "camera_mass_enabled": true,
-  "camera_assembly_mass_kg": 0.1987745982248821,
+  "camera_assembly_mass_kg": 0.18553632828878797,
   "removed_camera_mass_kg": 0,
   "numerical_camera_mass_kg": 0,
   "estimated_total_mass_kg": 1.4375397265153362,
-  "mass_scale": 0.8208468804270024,
+  "fixed_mass_kg": 0.6272,
+  "mass_scale": 0.6821830177044119,
   "neutral_bounds_m": [
     0.2619066376114786,
     0.22973239456108976,
@@ -35,1417 +36,1699 @@
       "component": "FL B9-4 yaw servo fixed HS-475HB dimensional envelope",
       "link": "platform",
       "kind": "servo",
-      "mass_kg": 0.04514657842348513,
+      "mass_kg": 0.055,
       "volume_m3": 2.8424550056006248e-05,
       "camera_assembly": false,
       "enabled": true,
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.055,
       "servo_model": "MG995",
-      "reference_mass_kg": 0.04514657842348513
+      "reference_mass_kg": 0.055
     },
     {
       "component": "RL B9-4 yaw servo fixed MG995 dimensional envelope",
       "link": "platform",
       "kind": "servo",
-      "mass_kg": 0.032833875217080095,
+      "mass_kg": 0.04,
       "volume_m3": 3.0204875053712014e-05,
       "camera_assembly": false,
       "enabled": true,
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.04,
       "servo_model": "HS-475HB",
-      "reference_mass_kg": 0.032833875217080095
+      "reference_mass_kg": 0.04
     },
     {
       "component": "FR B9-4 yaw servo fixed HS-475HB dimensional envelope",
       "link": "platform",
       "kind": "servo",
-      "mass_kg": 0.04514657842348513,
+      "mass_kg": 0.055,
       "volume_m3": 2.8424550056006248e-05,
       "camera_assembly": false,
       "enabled": true,
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.055,
       "servo_model": "MG995",
-      "reference_mass_kg": 0.04514657842348513
+      "reference_mass_kg": 0.055
     },
     {
       "component": "RR B9-4 yaw servo fixed MG995 dimensional envelope",
       "link": "platform",
       "kind": "servo",
-      "mass_kg": 0.032833875217080095,
+      "mass_kg": 0.04,
       "volume_m3": 3.0204875053712014e-05,
       "camera_assembly": false,
       "enabled": true,
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.04,
       "servo_model": "HS-475HB",
-      "reference_mass_kg": 0.032833875217080095
+      "reference_mass_kg": 0.04
     },
     {
       "component": "B8 sensor ir_left - Sharp body and mounting ears",
       "link": "platform",
       "kind": "ir",
-      "mass_kg": 0.0029550487695372083,
+      "mass_kg": 0.0036,
       "volume_m3": 5.6791825384570875e-06,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0029550487695372083
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.0036,
+      "reference_mass_kg": 0.0036
     },
     {
       "component": "B9-8 ir_left M3 ear bracket accessible deck tabs",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 0.002263287389080083,
+      "mass_kg": 0.0018809552156814169,
       "volume_m3": 2.223595909187939e-06,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.002263287389080083
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.002757258927393044,
+      "reference_mass_kg": 0.0018809552156814169
     },
     {
       "component": "B8 sensor ir_right - Sharp body and mounting ears",
       "link": "platform",
       "kind": "ir",
-      "mass_kg": 0.0029550487695372083,
+      "mass_kg": 0.0036,
       "volume_m3": 5.6791825384570875e-06,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0029550487695372083
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.0036,
+      "reference_mass_kg": 0.0036
     },
     {
       "component": "B9-8 ir_right M3 ear bracket accessible deck tabs",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 0.002263287389080067,
+      "mass_kg": 0.0018809552156814036,
       "volume_m3": 2.2235959091879232e-06,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.002263287389080067
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0027572589273930246,
+      "reference_mass_kg": 0.0018809552156814036
     },
     {
       "component": "FL B9-4 M3x12 bolt -59.5 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.000999433203000813,
+      "mass_kg": 0.0008306011445915615,
       "volume_m3": 1.5609788497524287e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.000999433203000813
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028068945,
+      "reference_mass_kg": 0.0008306011445915615
     },
     {
       "component": "FL B9-4 M3 washer 1mm -59.5 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0001949083318154038,
+      "mass_kg": 0.00016198289491506373,
       "volume_m3": 3.0442032813285096e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0001949083318154038
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00023744785594362374,
+      "reference_mass_kg": 0.00016198289491506373
     },
     {
       "component": "FL B9-4 M3 hex nut -59.5 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00029393622468126807,
+      "mass_kg": 0.0002442822230881847,
       "volume_m3": 4.590884398536078e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468126807
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308581404,
+      "reference_mass_kg": 0.0002442822230881847
     },
     {
       "component": "FL B9-4 M3x12 bolt -59.5 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.000999433203000813,
+      "mass_kg": 0.0008306011445915615,
       "volume_m3": 1.5609788497524287e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.000999433203000813
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028068945,
+      "reference_mass_kg": 0.0008306011445915615
     },
     {
       "component": "FL B9-4 M3 washer 1mm -59.5 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00019490833181540375,
+      "mass_kg": 0.00016198289491506368,
       "volume_m3": 3.044203281328509e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00019490833181540375
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00023744785594362368,
+      "reference_mass_kg": 0.00016198289491506368
     },
     {
       "component": "FL B9-4 M3 hex nut -59.5 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00029393622468126807,
+      "mass_kg": 0.0002442822230881847,
       "volume_m3": 4.590884398536078e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468126807
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308581404,
+      "reference_mass_kg": 0.0002442822230881847
     },
     {
       "component": "FL B9-4 M3x12 bolt -11.5 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.000999433203000813,
+      "mass_kg": 0.0008306011445915615,
       "volume_m3": 1.5609788497524287e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.000999433203000813
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028068945,
+      "reference_mass_kg": 0.0008306011445915615
     },
     {
       "component": "FL B9-4 M3 washer 1mm -11.5 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00019490833181540402,
+      "mass_kg": 0.0001619828949150639,
       "volume_m3": 3.044203281328513e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00019490833181540402
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.000237447855943624,
+      "reference_mass_kg": 0.0001619828949150639
     },
     {
       "component": "FL B9-4 M3 hex nut -11.5 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0002939362246812683,
+      "mass_kg": 0.00024428222308818493,
       "volume_m3": 4.590884398536081e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246812683
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0003580889830858143,
+      "reference_mass_kg": 0.00024428222308818493
     },
     {
       "component": "FL B9-4 M3x12 bolt -11.5 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.000999433203000813,
+      "mass_kg": 0.0008306011445915615,
       "volume_m3": 1.5609788497524287e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.000999433203000813
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028068945,
+      "reference_mass_kg": 0.0008306011445915615
     },
     {
       "component": "FL B9-4 M3 washer 1mm -11.5 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00019490833181540397,
+      "mass_kg": 0.00016198289491506387,
       "volume_m3": 3.044203281328512e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00019490833181540397
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00023744785594362395,
+      "reference_mass_kg": 0.00016198289491506387
     },
     {
       "component": "FL B9-4 M3 hex nut -11.5 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00029393622468126823,
+      "mass_kg": 0.0002442822230881849,
       "volume_m3": 4.59088439853608e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468126823
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308581426,
+      "reference_mass_kg": 0.0002442822230881849
     },
     {
       "component": "RL B9-4 M3x12 bolt -58.3 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.000999433203000813,
+      "mass_kg": 0.0008306011445915615,
       "volume_m3": 1.5609788497524287e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.000999433203000813
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028068945,
+      "reference_mass_kg": 0.0008306011445915615
     },
     {
       "component": "RL B9-4 M3 washer 1mm -58.3 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00019490833181540375,
+      "mass_kg": 0.00016198289491506368,
       "volume_m3": 3.044203281328509e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00019490833181540375
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00023744785594362368,
+      "reference_mass_kg": 0.00016198289491506368
     },
     {
       "component": "RL B9-4 M3 hex nut -58.3 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00029393622468126807,
+      "mass_kg": 0.0002442822230881847,
       "volume_m3": 4.590884398536078e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468126807
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308581404,
+      "reference_mass_kg": 0.0002442822230881847
     },
     {
       "component": "RL B9-4 M3x12 bolt -58.3 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.000999433203000813,
+      "mass_kg": 0.0008306011445915615,
       "volume_m3": 1.5609788497524287e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.000999433203000813
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028068945,
+      "reference_mass_kg": 0.0008306011445915615
     },
     {
       "component": "RL B9-4 M3 washer 1mm -58.3 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0001949083318154038,
+      "mass_kg": 0.00016198289491506373,
       "volume_m3": 3.0442032813285096e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0001949083318154038
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00023744785594362374,
+      "reference_mass_kg": 0.00016198289491506373
     },
     {
       "component": "RL B9-4 M3 hex nut -58.3 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00029393622468126807,
+      "mass_kg": 0.0002442822230881847,
       "volume_m3": 4.590884398536078e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468126807
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308581404,
+      "reference_mass_kg": 0.0002442822230881847
     },
     {
       "component": "RL B9-4 M3x12 bolt -10.299999999999997 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.000999433203000813,
+      "mass_kg": 0.0008306011445915615,
       "volume_m3": 1.5609788497524287e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.000999433203000813
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028068945,
+      "reference_mass_kg": 0.0008306011445915615
     },
     {
       "component": "RL B9-4 M3 washer 1mm -10.299999999999997 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00019490833181540402,
+      "mass_kg": 0.0001619828949150639,
       "volume_m3": 3.044203281328513e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00019490833181540402
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.000237447855943624,
+      "reference_mass_kg": 0.0001619828949150639
     },
     {
       "component": "RL B9-4 M3 hex nut -10.299999999999997 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00029393622468126823,
+      "mass_kg": 0.0002442822230881848,
       "volume_m3": 4.5908843985360797e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468126823
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0003580889830858142,
+      "reference_mass_kg": 0.0002442822230881848
     },
     {
       "component": "RL B9-4 M3x12 bolt -10.299999999999997 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0009994332030008133,
+      "mass_kg": 0.0008306011445915616,
       "volume_m3": 1.560978849752429e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0009994332030008133
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028068947,
+      "reference_mass_kg": 0.0008306011445915616
     },
     {
       "component": "RL B9-4 M3 washer 1mm -10.299999999999997 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00019490833181540397,
+      "mass_kg": 0.00016198289491506387,
       "volume_m3": 3.044203281328512e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00019490833181540397
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00023744785594362395,
+      "reference_mass_kg": 0.00016198289491506387
     },
     {
       "component": "RL B9-4 M3 hex nut -10.299999999999997 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0002939362246812682,
+      "mass_kg": 0.0002442822230881848,
       "volume_m3": 4.590884398536079e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246812682
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308581415,
+      "reference_mass_kg": 0.0002442822230881848
     },
     {
       "component": "FR B9-4 M3x12 bolt -59.5 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.000999433203000813,
+      "mass_kg": 0.0008306011445915615,
       "volume_m3": 1.5609788497524287e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.000999433203000813
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028068945,
+      "reference_mass_kg": 0.0008306011445915615
     },
     {
       "component": "FR B9-4 M3 washer 1mm -59.5 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00019490833181540372,
+      "mass_kg": 0.00016198289491506368,
       "volume_m3": 3.044203281328508e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00019490833181540372
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00023744785594362366,
+      "reference_mass_kg": 0.00016198289491506368
     },
     {
       "component": "FR B9-4 M3 hex nut -59.5 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0002939362246818178,
+      "mass_kg": 0.0002442822230886416,
       "volume_m3": 4.590884398544664e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246818178
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308648375,
+      "reference_mass_kg": 0.0002442822230886416
     },
     {
       "component": "FR B9-4 M3x12 bolt -59.5 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.000999433203000813,
+      "mass_kg": 0.0008306011445915615,
       "volume_m3": 1.5609788497524287e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.000999433203000813
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028068945,
+      "reference_mass_kg": 0.0008306011445915615
     },
     {
       "component": "FR B9-4 M3 washer 1mm -59.5 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00019490833181540372,
+      "mass_kg": 0.00016198289491506368,
       "volume_m3": 3.044203281328508e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00019490833181540372
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00023744785594362366,
+      "reference_mass_kg": 0.00016198289491506368
     },
     {
       "component": "FR B9-4 M3 hex nut -59.5 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0002939362246818178,
+      "mass_kg": 0.0002442822230886416,
       "volume_m3": 4.590884398544664e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246818178
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308648375,
+      "reference_mass_kg": 0.0002442822230886416
     },
     {
       "component": "FR B9-4 M3x12 bolt -11.5 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.000999433203000813,
+      "mass_kg": 0.0008306011445915615,
       "volume_m3": 1.5609788497524287e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.000999433203000813
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028068945,
+      "reference_mass_kg": 0.0008306011445915615
     },
     {
       "component": "FR B9-4 M3 washer 1mm -11.5 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00019490833181540397,
+      "mass_kg": 0.00016198289491506387,
       "volume_m3": 3.044203281328512e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00019490833181540397
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00023744785594362395,
+      "reference_mass_kg": 0.00016198289491506387
     },
     {
       "component": "FR B9-4 M3 hex nut -11.5 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0002939362246818178,
+      "mass_kg": 0.0002442822230886416,
       "volume_m3": 4.590884398544664e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246818178
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308648375,
+      "reference_mass_kg": 0.0002442822230886416
     },
     {
       "component": "FR B9-4 M3x12 bolt -11.5 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.000999433203000813,
+      "mass_kg": 0.0008306011445915615,
       "volume_m3": 1.5609788497524287e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.000999433203000813
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028068945,
+      "reference_mass_kg": 0.0008306011445915615
     },
     {
       "component": "FR B9-4 M3 washer 1mm -11.5 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00019490833181540397,
+      "mass_kg": 0.00016198289491506387,
       "volume_m3": 3.044203281328512e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00019490833181540397
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00023744785594362395,
+      "reference_mass_kg": 0.00016198289491506387
     },
     {
       "component": "FR B9-4 M3 hex nut -11.5 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00029393622468181803,
+      "mass_kg": 0.0002442822230886418,
       "volume_m3": 4.590884398544667e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468181803
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.000358088983086484,
+      "reference_mass_kg": 0.0002442822230886418
     },
     {
       "component": "RR B9-4 M3x12 bolt -58.3 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.000999433203000813,
+      "mass_kg": 0.0008306011445915615,
       "volume_m3": 1.5609788497524287e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.000999433203000813
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028068945,
+      "reference_mass_kg": 0.0008306011445915615
     },
     {
       "component": "RR B9-4 M3 washer 1mm -58.3 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00019490833181540375,
+      "mass_kg": 0.00016198289491506368,
       "volume_m3": 3.044203281328509e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00019490833181540375
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00023744785594362368,
+      "reference_mass_kg": 0.00016198289491506368
     },
     {
       "component": "RR B9-4 M3 hex nut -58.3 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0002939362246818178,
+      "mass_kg": 0.0002442822230886416,
       "volume_m3": 4.590884398544664e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246818178
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308648375,
+      "reference_mass_kg": 0.0002442822230886416
     },
     {
       "component": "RR B9-4 M3x12 bolt -58.3 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.000999433203000813,
+      "mass_kg": 0.0008306011445915615,
       "volume_m3": 1.5609788497524287e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.000999433203000813
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028068945,
+      "reference_mass_kg": 0.0008306011445915615
     },
     {
       "component": "RR B9-4 M3 washer 1mm -58.3 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00019490833181540375,
+      "mass_kg": 0.00016198289491506368,
       "volume_m3": 3.044203281328509e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00019490833181540375
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00023744785594362368,
+      "reference_mass_kg": 0.00016198289491506368
     },
     {
       "component": "RR B9-4 M3 hex nut -58.3 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00029393622468181776,
+      "mass_kg": 0.00024428222308864154,
       "volume_m3": 4.5908843985446625e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468181776
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0003580889830864837,
+      "reference_mass_kg": 0.00024428222308864154
     },
     {
       "component": "RR B9-4 M3x12 bolt -10.299999999999997 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.000999433203000813,
+      "mass_kg": 0.0008306011445915615,
       "volume_m3": 1.5609788497524287e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.000999433203000813
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028068945,
+      "reference_mass_kg": 0.0008306011445915615
     },
     {
       "component": "RR B9-4 M3 washer 1mm -10.299999999999997 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00019490833181540394,
+      "mass_kg": 0.00016198289491506384,
       "volume_m3": 3.0442032813285116e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00019490833181540394
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0002374478559436239,
+      "reference_mass_kg": 0.00016198289491506384
     },
     {
       "component": "RR B9-4 M3 hex nut -10.299999999999997 -5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00029393622468181803,
+      "mass_kg": 0.0002442822230886418,
       "volume_m3": 4.590884398544667e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468181803
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.000358088983086484,
+      "reference_mass_kg": 0.0002442822230886418
     },
     {
       "component": "RR B9-4 M3x12 bolt -10.299999999999997 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.000999433203000813,
+      "mass_kg": 0.0008306011445915615,
       "volume_m3": 1.5609788497524287e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.000999433203000813
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028068945,
+      "reference_mass_kg": 0.0008306011445915615
     },
     {
       "component": "RR B9-4 M3 washer 1mm -10.299999999999997 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00019490833181540394,
+      "mass_kg": 0.00016198289491506384,
       "volume_m3": 3.0442032813285116e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00019490833181540394
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0002374478559436239,
+      "reference_mass_kg": 0.00016198289491506384
     },
     {
       "component": "RR B9-4 M3 hex nut -10.299999999999997 5.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00029393622468181787,
+      "mass_kg": 0.0002442822230886417,
       "volume_m3": 4.590884398544665e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468181787
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308648386,
+      "reference_mass_kg": 0.0002442822230886417
     },
     {
       "component": "B9-5 M3 platform nut (62, 0)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0002939362246812709,
+      "mass_kg": 0.00024428222308818705,
       "volume_m3": 4.5908843985361214e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246812709
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308581745,
+      "reference_mass_kg": 0.00024428222308818705
     },
     {
       "component": "B9-5 M3x8 platform bolt (62, 0)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008184037926459485,
+      "mass_kg": 0.0006801526353825237,
       "volume_m3": 1.278235510929347e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008184037926459485
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0009970236985248906,
+      "reference_mass_kg": 0.0006801526353825237
     },
     {
       "component": "B9-5 M3 platform nut (-62, 0)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0002939362246812282,
+      "mass_kg": 0.0002442822230881516,
       "volume_m3": 4.590884398535455e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246812282
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308576547,
+      "reference_mass_kg": 0.0002442822230881516
     },
     {
       "component": "B9-5 M3x8 platform bolt (-62, 0)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008184037926459485,
+      "mass_kg": 0.0006801526353825237,
       "volume_m3": 1.278235510929347e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008184037926459485
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0009970236985248906,
+      "reference_mass_kg": 0.0006801526353825237
     },
     {
       "component": "B9-5 M3 platform nut (0, 62)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0002939362246812565,
+      "mass_kg": 0.0002442822230881751,
       "volume_m3": 4.590884398535897e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246812565
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308579994,
+      "reference_mass_kg": 0.0002442822230881751
     },
     {
       "component": "B9-5 M3x8 platform bolt (0, 62)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008184037926459488,
+      "mass_kg": 0.0006801526353825239,
       "volume_m3": 1.2782355109293471e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008184037926459488
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0009970236985248908,
+      "reference_mass_kg": 0.0006801526353825239
     },
     {
       "component": "B9-5 M3 platform nut (0, -62)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0002939362246812286,
+      "mass_kg": 0.0002442822230881519,
       "volume_m3": 4.590884398535461e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246812286
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308576596,
+      "reference_mass_kg": 0.0002442822230881519
     },
     {
       "component": "B9-5 M3x8 platform bolt (0, -62)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008184037926459488,
+      "mass_kg": 0.0006801526353825239,
       "volume_m3": 1.2782355109293471e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008184037926459488
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0009970236985248908,
+      "reference_mass_kg": 0.0006801526353825239
     },
     {
       "component": "B9-9 upper pillar 1",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 0.002713201218757118,
+      "mass_kg": 0.0022548660891397745,
       "volume_m3": 2.6656195584972557e-06,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.002713201218757118
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.003305368252536597,
+      "reference_mass_kg": 0.0022548660891397745
     },
     {
       "component": "B9-9 upper pillar 2",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 0.0027132012163020246,
+      "mass_kg": 0.0022548660870994144,
       "volume_m3": 2.6656195560852176e-06,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0027132012163020246
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0033053682495456697,
+      "reference_mass_kg": 0.0022548660870994144
     },
     {
       "component": "B9-9 upper pillar 3",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 0.0027175320279722625,
+      "mass_kg": 0.002258465304255208,
       "volume_m3": 2.669874417911368e-06,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0027175320279722625
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.003310644278210096,
+      "reference_mass_kg": 0.002258465304255208
     },
     {
       "component": "B9-9 upper pillar 4",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 0.0027211598058936486,
+      "mass_kg": 0.002261480249611016,
       "volume_m3": 2.6734385751564253e-06,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0027211598058936486
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0033150638331939674,
+      "reference_mass_kg": 0.002261480249611016
     },
     {
       "component": "B9-8 matrix board 76p5x100p1 envelope",
       "link": "platform",
       "kind": "matrix_board",
-      "mass_kg": 0.032833875217080095,
+      "mass_kg": 0.04,
       "volume_m3": 1.5242666377849002e-05,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.032833875217080095
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.04,
+      "reference_mass_kg": 0.04
     },
     {
       "component": "B9-8 IMU chip centred XY",
       "link": "platform",
       "kind": "imu",
-      "mass_kg": 0.0016416937608540049,
+      "mass_kg": 0.002,
       "volume_m3": 3.1999999999999995e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0016416937608540049
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.002,
+      "reference_mass_kg": 0.002
     },
     {
       "component": "B9-8 battery cradle 111p2x35x15 open lead end",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 0.017129820773517525,
+      "mass_kg": 0.014236117729941366,
       "volume_m3": 1.6829413525163416e-05,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.017129820773517525
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.020868472771202635,
+      "reference_mass_kg": 0.014236117729941366
     },
     {
       "component": "B9-8 battery envelope",
       "link": "platform",
       "kind": "battery",
-      "mass_kg": 0.1034267069338023,
+      "mass_kg": 0.126,
       "volume_m3": 5.837999999999998e-05,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.1034267069338023
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.126,
+      "reference_mass_kg": 0.126
     },
     {
       "component": "B9-8 regulator underside clearance saddle",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 0.00020357002634589663,
+      "mass_kg": 0.0001691813883906942,
       "volume_m3": 2.0000000000000004e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00020357002634589663
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00024800000000000007,
+      "reference_mass_kg": 0.0001691813883906942
     },
     {
       "component": "B9-8 DFR0753 carrier wiring reservation",
       "link": "platform",
       "kind": "regulator",
-      "mass_kg": 0.008208468804270024,
+      "mass_kg": 0.01,
       "volume_m3": 5.599999999999998e-06,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.008208468804270024
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.01,
+      "reference_mass_kg": 0.01
     },
     {
       "component": "B9-9 lower equipment deck",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 0.05040926487500392,
+      "mass_kg": 0.041893738348378035,
       "volume_m3": 4.9525232943037375e-05,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.05040926487500392
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.06141128884936634,
+      "reference_mass_kg": 0.041893738348378035
     },
     {
       "component": "B9-8 M3x8 mount bolt (-65, -12)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455229,
+      "mass_kg": 0.0007082363571015439,
       "volume_m3": 1.3310142675096552e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455229
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.001038191128657531,
+      "reference_mass_kg": 0.0007082363571015439
     },
     {
       "component": "B9-8 M3x8 mount bolt (-17, -20)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455229,
+      "mass_kg": 0.0007082363571015439,
       "volume_m3": 1.3310142675096552e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455229
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.001038191128657531,
+      "reference_mass_kg": 0.0007082363571015439
     },
     {
       "component": "B9-8 M3x8 mount bolt (-65, 12)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455229,
+      "mass_kg": 0.0007082363571015439,
       "volume_m3": 1.3310142675096552e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455229
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.001038191128657531,
+      "reference_mass_kg": 0.0007082363571015439
     },
     {
       "component": "B9-8 M3x8 mount bolt (-17, 15)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455229,
+      "mass_kg": 0.0007082363571015439,
       "volume_m3": 1.3310142675096552e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455229
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.001038191128657531,
+      "reference_mass_kg": 0.0007082363571015439
     },
     {
       "component": "B9-8 M3x8 mount bolt (-14.5, 44)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455229,
+      "mass_kg": 0.0007082363571015439,
       "volume_m3": 1.3310142675096552e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455229
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.001038191128657531,
+      "reference_mass_kg": 0.0007082363571015439
     },
     {
       "component": "B9-8 M3x8 mount bolt (22.5, 44)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455231,
+      "mass_kg": 0.000708236357101544,
       "volume_m3": 1.3310142675096555e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455231
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010381911286575312,
+      "reference_mass_kg": 0.000708236357101544
     },
     {
       "component": "B9-8 M3x8 mount bolt (-14.5, -44)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455229,
+      "mass_kg": 0.0007082363571015439,
       "volume_m3": 1.3310142675096552e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455229
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.001038191128657531,
+      "reference_mass_kg": 0.0007082363571015439
     },
     {
       "component": "B9-8 M3x8 mount bolt (22.5, -44)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455231,
+      "mass_kg": 0.000708236357101544,
       "volume_m3": 1.3310142675096555e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455231
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010381911286575312,
+      "reference_mass_kg": 0.000708236357101544
     },
     {
       "component": "B9-8 M3x8 pillar lower bolt (-70.8, 0)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455226,
+      "mass_kg": 0.0007082363571015435,
       "volume_m3": 1.3310142675096547e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455226
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010381911286575305,
+      "reference_mass_kg": 0.0007082363571015435
     },
     {
       "component": "B9-8 M3x8 pillar upper bolt (-70.8, 0)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455226,
+      "mass_kg": 0.0007082363571015435,
       "volume_m3": 1.3310142675096547e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455226
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010381911286575305,
+      "reference_mass_kg": 0.0007082363571015435
     },
     {
       "component": "B9-8 M3x8 pillar lower bolt (70.8, 0)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455226,
+      "mass_kg": 0.0007082363571015435,
       "volume_m3": 1.3310142675096547e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455226
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010381911286575305,
+      "reference_mass_kg": 0.0007082363571015435
     },
     {
       "component": "B9-8 M3x8 pillar upper bolt (70.8, 0)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455226,
+      "mass_kg": 0.0007082363571015435,
       "volume_m3": 1.3310142675096547e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455226
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010381911286575305,
+      "reference_mass_kg": 0.0007082363571015435
     },
     {
       "component": "B9-8 M3x8 pillar lower bolt (-10, -29)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455234,
+      "mass_kg": 0.0007082363571015442,
       "volume_m3": 1.3310142675096557e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455234
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010381911286575314,
+      "reference_mass_kg": 0.0007082363571015442
     },
     {
       "component": "B9-8 M3x8 pillar upper bolt (-10, -29)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455231,
+      "mass_kg": 0.000708236357101544,
       "volume_m3": 1.3310142675096555e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455231
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010381911286575312,
+      "reference_mass_kg": 0.000708236357101544
     },
     {
       "component": "B9-8 M3x8 pillar lower bolt (-10, 29)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455234,
+      "mass_kg": 0.0007082363571015442,
       "volume_m3": 1.3310142675096557e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455234
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010381911286575314,
+      "reference_mass_kg": 0.0007082363571015442
     },
     {
       "component": "B9-8 M3x8 pillar upper bolt (-10, 29)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455231,
+      "mass_kg": 0.000708236357101544,
       "volume_m3": 1.3310142675096555e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455231
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010381911286575312,
+      "reference_mass_kg": 0.000708236357101544
     },
     {
       "component": "B9-8 M3x8 matrix bolt (-44.1, -18.5)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455234,
+      "mass_kg": 0.0007082363571015442,
       "volume_m3": 1.3310142675096557e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455234
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010381911286575314,
+      "reference_mass_kg": 0.0007082363571015442
     },
     {
       "component": "B9-8 M3x8 matrix bolt (-44.1, 48)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455235,
+      "mass_kg": 0.0007082363571015443,
       "volume_m3": 1.331014267509656e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455235
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010381911286575316,
+      "reference_mass_kg": 0.0007082363571015443
     },
     {
       "component": "B9-8 M3x8 matrix bolt (46, -18.5)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455234,
+      "mass_kg": 0.0007082363571015442,
       "volume_m3": 1.3310142675096557e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455234
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010381911286575314,
+      "reference_mass_kg": 0.0007082363571015442
     },
     {
       "component": "B9-8 M3x8 matrix bolt (46, 48)",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455234,
+      "mass_kg": 0.0007082363571015442,
       "volume_m3": 1.3310142675096557e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455234
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010381911286575314,
+      "reference_mass_kg": 0.0007082363571015442
     },
     {
       "component": "B9-8 M3x8 centre deck bolt",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008521959492455231,
+      "mass_kg": 0.000708236357101544,
       "volume_m3": 1.3310142675096555e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008521959492455231
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010381911286575312,
+      "reference_mass_kg": 0.000708236357101544
     },
     {
       "component": "B10 user-edited top plate",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 0.10408411603028603,
+      "mass_kg": 0.08650141465080598,
       "volume_m3": 0.00010225878327827222,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.10408411603028603
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.12680089126505756,
+      "reference_mass_kg": 0.08650141465080598
     },
     {
       "component": "Direct drive chassis",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 0.08561092630043966,
+      "mass_kg": 0.07114886033522257,
       "volume_m3": 8.410955958218879e-05,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.08561092630043966
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.1042958538819141,
+      "reference_mass_kg": 0.07114886033522257
     },
     {
       "component": "Camera backing strip L",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 0.0010576809608901945,
+      "mass_kg": 0.0008790092365256186,
       "volume_m3": 1.0391323122324826e-06,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0010576809608901945
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012885240671682784,
+      "reference_mass_kg": 0.0008790092365256186
     },
     {
       "component": "Camera backing strip R",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 0.0010576809608902958,
+      "mass_kg": 0.0008790092365257027,
       "volume_m3": 1.0391323122325822e-06,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0010576809608902958
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012885240671684018,
+      "reference_mass_kg": 0.0008790092365257027
     },
     {
       "component": "Camera foot bolt 0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0010296108057069675,
+      "mass_kg": 0.0008556809110767067,
       "volume_m3": 1.608112164334234e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0010296108057069675
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012543274881807026,
+      "reference_mass_kg": 0.0008556809110767067
     },
     {
       "component": "Camera foot nut 0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00029393622468126894,
+      "mass_kg": 0.0002442822230881854,
       "volume_m3": 4.590884398536091e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468126894
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308581507,
+      "reference_mass_kg": 0.0002442822230881854
     },
     {
       "component": "Camera foot bolt 1",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0010296108057069675,
+      "mass_kg": 0.0008556809110767067,
       "volume_m3": 1.608112164334234e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0010296108057069675
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012543274881807026,
+      "reference_mass_kg": 0.0008556809110767067
     },
     {
       "component": "Camera foot nut 1",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.000293936224681269,
+      "mass_kg": 0.00024428222308818553,
       "volume_m3": 4.590884398536092e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.000293936224681269
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0003580889830858152,
+      "reference_mass_kg": 0.00024428222308818553
     },
     {
       "component": "Camera foot bolt 2",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0010296108057069682,
+      "mass_kg": 0.0008556809110767074,
       "volume_m3": 1.6081121643342352e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0010296108057069682
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012543274881807035,
+      "reference_mass_kg": 0.0008556809110767074
     },
     {
       "component": "Camera foot nut 2",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0002939362246818183,
+      "mass_kg": 0.00024428222308864203,
       "volume_m3": 4.590884398544671e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246818183
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308648435,
+      "reference_mass_kg": 0.00024428222308864203
     },
     {
       "component": "Camera foot bolt 3",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.001029610805706969,
+      "mass_kg": 0.0008556809110767082,
       "volume_m3": 1.6081121643342367e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.001029610805706969
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012543274881807046,
+      "reference_mass_kg": 0.0008556809110767082
     },
     {
       "component": "Camera foot nut 3",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00029393622468181836,
+      "mass_kg": 0.0002442822230886421,
       "volume_m3": 4.5908843985446724e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468181836
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308648446,
+      "reference_mass_kg": 0.0002442822230886421
     },
     {
       "component": "Camera Parallax 900-00005",
       "link": "platform",
       "kind": "servo",
-      "mass_kg": 0.036117262738788104,
+      "mass_kg": 0.044,
       "volume_m3": 2.997093352969855e-05,
       "camera_assembly": true,
       "enabled": true,
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.044,
       "servo_model": "Parallax",
-      "reference_mass_kg": 0.036117262738788104
+      "reference_mass_kg": 0.044
     },
     {
       "component": "Slide M3 nut -31",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00029393622468181846,
+      "mass_kg": 0.00024428222308864214,
       "volume_m3": 4.590884398544674e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468181846
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308648456,
+      "reference_mass_kg": 0.00024428222308864214
     },
     {
       "component": "Slide M3x8 -31",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058694,
+      "mass_kg": 0.0007042377700567882,
       "volume_m3": 1.3234995778822686e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058694
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481695,
+      "reference_mass_kg": 0.0007042377700567882
     },
     {
       "component": "Slide M3 nut -16",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0002939362246818184,
+      "mass_kg": 0.00024428222308864214,
       "volume_m3": 4.590884398544673e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246818184
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0003580889830864845,
+      "reference_mass_kg": 0.00024428222308864214
     },
     {
       "component": "Slide M3x8 -16",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058694,
+      "mass_kg": 0.0007042377700567882,
       "volume_m3": 1.3234995778822686e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058694
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481695,
+      "reference_mass_kg": 0.0007042377700567882
     },
     {
       "component": "Parallax ear M3x8 -69.6 127.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058682,
+      "mass_kg": 0.0007042377700567872,
       "volume_m3": 1.3234995778822667e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058682
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.001032329670748168,
+      "reference_mass_kg": 0.0007042377700567872
     },
     {
       "component": "Parallax ear M3 nut -69.6 127.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0002939362246818185,
+      "mass_kg": 0.0002442822230886422,
       "volume_m3": 4.5908843985446744e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246818185
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0003580889830864846,
+      "reference_mass_kg": 0.0002442822230886422
     },
     {
       "component": "Parallax ear M3x8 -69.6 137.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "Parallax ear M3 nut -69.6 137.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00029393622468181825,
+      "mass_kg": 0.000244282223088642,
       "volume_m3": 4.5908843985446704e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468181825
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0003580889830864843,
+      "reference_mass_kg": 0.000244282223088642
     },
     {
       "component": "Parallax ear M3x8 -19.1 127.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058682,
+      "mass_kg": 0.0007042377700567872,
       "volume_m3": 1.3234995778822667e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058682
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.001032329670748168,
+      "reference_mass_kg": 0.0007042377700567872
     },
     {
       "component": "Parallax ear M3 nut -19.1 127.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00029393622468181863,
+      "mass_kg": 0.00024428222308864225,
       "volume_m3": 4.590884398544676e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468181863
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0003580889830864847,
+      "reference_mass_kg": 0.00024428222308864225
     },
     {
       "component": "Parallax ear M3x8 -19.1 137.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "Parallax ear M3 nut -19.1 137.0",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00029393622468181814,
+      "mass_kg": 0.00024428222308864187,
       "volume_m3": 4.5908843985446684e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468181814
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308648413,
+      "reference_mass_kg": 0.00024428222308864187
     },
     {
       "component": "Upper journal M3 nut",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.00029393622468181787,
+      "mass_kg": 0.00024428222308864165,
       "volume_m3": 4.5908843985446645e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468181787
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0003580889830864838,
+      "reference_mass_kg": 0.00024428222308864165
     },
     {
       "component": "Upper journal M3x12",
       "link": "platform",
       "kind": "steel",
-      "mass_kg": 0.0010260083204409079,
+      "mass_kg": 0.0008526869857434487,
       "volume_m3": 1.6024855718916583e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0010260083204409079
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012499387460754934,
+      "reference_mass_kg": 0.0008526869857434487
     },
     {
       "component": "Camera pivot bearing -1",
       "link": "platform",
       "kind": "bearing4",
-      "mass_kg": 0.002462540641281007,
+      "mass_kg": 0.003,
       "volume_m3": 6.008295949990476e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.002462540641281007
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.003,
+      "reference_mass_kg": 0.003
     },
     {
       "component": "Camera pivot bearing 1",
       "link": "platform",
       "kind": "bearing4",
-      "mass_kg": 0.002462540641281007,
+      "mass_kg": 0.003,
       "volume_m3": 6.008295949990468e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.002462540641281007
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.003,
+      "reference_mass_kg": 0.003
     },
     {
       "component": "Parallax low servo mount",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 0.013981312347899922,
+      "mass_kg": 0.011619479925411642,
       "volume_m3": 1.3736120782480555e-05,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.013981312347899922
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.017032789770275888,
+      "reference_mass_kg": 0.011619479925411642
     },
     {
       "component": "Upper journal cap",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 0.00020642242121794005,
+      "mass_kg": 0.00017155193445463605,
       "volume_m3": 2.0280237215983537e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.00020642242121794005
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00025147494147819587,
+      "reference_mass_kg": 0.00017155193445463605
     },
     {
       "component": "Upper journal washer",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 5.402784070542992e-05,
+      "mass_kg": 4.490103610226379e-05,
       "volume_m3": 5.3080349475053225e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 5.402784070542992e-05
+      "fixed_mass": false,
+      "assigned_mass_kg": 6.5819633349066e-05,
+      "reference_mass_kg": 4.490103610226379e-05
     },
     {
       "component": "Drive tower",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 0.037109197614661145,
+      "mass_kg": 0.03084042227240965,
       "volume_m3": 3.645841019011998e-05,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.037109197614661145
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.045208428635748775,
+      "reference_mass_kg": 0.03084042227240965
     },
     {
       "component": "Idler tower",
       "link": "platform",
       "kind": "PLA",
-      "mass_kg": 0.02922815073357775,
+      "mass_kg": 0.024290703351372064,
       "volume_m3": 2.871557395577938e-05,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.02922815073357775
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.03560731170516643,
+      "reference_mass_kg": 0.024290703351372064
     },
     {
       "component": "FL B8 pitch horn - measured cross draft",
       "link": "FL_yaw",
       "kind": "horn",
-      "mass_kg": 0.0008623448669603693,
+      "mass_kg": 0.0007166708404116907,
       "volume_m3": 9.135261637524786e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008623448669603693
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010505550883153504,
+      "reference_mass_kg": 0.0007166708404116907
     },
     {
       "component": "FL B8 pitch bearing 4x13x5",
       "link": "FL_yaw",
       "kind": "bearing4",
-      "mass_kg": 0.002462540641281007,
+      "mass_kg": 0.003,
       "volume_m3": 6.008295949990563e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.002462540641281007
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.003,
+      "reference_mass_kg": 0.003
     },
     {
       "component": "FL direct yaw fork",
       "link": "FL_yaw",
       "kind": "PLA",
-      "mass_kg": 0.009433275404341128,
+      "mass_kg": 0.007839732885166905,
       "volume_m3": 9.267843182682063e-06,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.009433275404341128
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.011492125546525758,
+      "reference_mass_kg": 0.007839732885166905
     },
     {
       "component": "FL horn screw M3x8 0",
       "link": "FL_yaw",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "FL horn screw M3x8 1",
       "link": "FL_yaw",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "FL horn screw M3x8 2",
       "link": "FL_yaw",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "FL horn screw M3x8 3",
       "link": "FL_yaw",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "FL metal servo horn",
       "link": "FL_yaw",
       "kind": "steel",
-      "mass_kg": 0.004321448597880875,
+      "mass_kg": 0.0035914357667087963,
       "volume_m3": 6.749515466696823e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.004321448597880875
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.005264622064023523,
+      "reference_mass_kg": 0.0035914357667087963
     },
     {
       "component": "FL spline retaining screw head",
       "link": "FL_yaw",
       "kind": "steel",
-      "mass_kg": 0.0002825064520482297,
+      "mass_kg": 0.00023478325687121458,
       "volume_m3": 4.4123668819668633e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0002825064520482297
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0003441646167934153,
+      "reference_mass_kg": 0.00023478325687121458
     },
     {
       "component": "FL B8 pitch servo",
       "link": "FL_pitch",
       "kind": "servo",
-      "mass_kg": 0.036117262738788104,
+      "mass_kg": 0.044,
       "volume_m3": 3.0304490244734202e-05,
       "camera_assembly": false,
       "enabled": true,
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.044,
       "servo_model": "Parallax",
-      "reference_mass_kg": 0.036117262738788104
+      "reference_mass_kg": 0.044
     },
     {
       "component": "B9-9 FL rocker - narrowed tread spacing",
       "link": "FL_pitch",
       "kind": "PLA",
-      "mass_kg": 0.016677243130034894,
+      "mass_kg": 0.013859993034899671,
       "volume_m3": 1.638477277759714e-05,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.016677243130034894
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.02031711824422045,
+      "reference_mass_kg": 0.013859993034899671
     },
     {
       "component": "FL B8 rubber tread",
@@ -1455,6 +1738,8 @@
       "volume_m3": 6.940297495251549e-07,
       "camera_assembly": false,
       "enabled": false,
+      "fixed_mass": false,
+      "assigned_mass_kg": 0,
       "reference_mass_kg": 0.0
     },
     {
@@ -1465,188 +1750,226 @@
       "volume_m3": 6.807020542916187e-07,
       "camera_assembly": false,
       "enabled": false,
+      "fixed_mass": false,
+      "assigned_mass_kg": 0,
       "reference_mass_kg": 0.0
     },
     {
       "component": "FL B8 pitch inner ring spacer",
       "link": "FL_pitch",
       "kind": "PLA",
-      "mass_kg": 1.2534868345473709e-05,
+      "mass_kg": 1.0417380535081668e-05,
       "volume_m3": 1.2315043202062618e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 1.2534868345473709e-05
+      "fixed_mass": false,
+      "assigned_mass_kg": 1.5270653570557647e-05,
+      "reference_mass_kg": 1.0417380535081668e-05
     },
     {
       "component": "FL B8 pitch steel axle 4mm - thread detail pending",
       "link": "FL_pitch",
       "kind": "steel",
-      "mass_kg": 0.0013114575061263438,
+      "mass_kg": 0.0010899158667143558,
       "volume_m3": 2.048318410140536e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0013114575061263438
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.001597688359909618,
+      "reference_mass_kg": 0.0010899158667143558
     },
     {
       "component": "FL B8 pitch M4 head envelope 7x4mm - verify hardware",
       "link": "FL_pitch",
       "kind": "steel",
-      "mass_kg": 0.0009856045674876241,
+      "mass_kg": 0.000819108550138118,
       "volume_m3": 1.5393804002590454e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0009856045674876241
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012007167122020555,
+      "reference_mass_kg": 0.000819108550138118
     },
     {
       "component": "FL B8 pitch inner clamp washer 33.5",
       "link": "FL_pitch",
       "kind": "steel",
-      "mass_kg": 0.00012615738463839558,
+      "mass_kg": 0.00010484589441766224,
       "volume_m3": 1.970406912331261e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00012615738463839558
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00015369173916183836,
+      "reference_mass_kg": 0.00010484589441766224
     },
     {
       "component": "FL B8 pitch M4 locknut envelope - outside access",
       "link": "FL_pitch",
       "kind": "steel",
-      "mass_kg": 0.0010306607762869753,
+      "mass_kg": 0.0008565535124300773,
       "volume_m3": 1.6097520756993293e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0010306607762869753
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012556066190454768,
+      "reference_mass_kg": 0.0008565535124300773
     },
     {
       "component": "FL B9-7 pitch brace M3x12 horizontal screw",
       "link": "FL_pitch",
       "kind": "steel",
-      "mass_kg": 0.000999433203000693,
+      "mass_kg": 0.0008306011445914617,
       "volume_m3": 1.560978849752241e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.000999433203000693
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028067481,
+      "reference_mass_kg": 0.0008306011445914617
     },
     {
       "component": "FL B9-7 pitch brace M3 captive nut",
       "link": "FL_pitch",
       "kind": "steel",
-      "mass_kg": 0.00029393622468092535,
+      "mass_kg": 0.0002442822230878999,
       "volume_m3": 4.590884398530725e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468092535
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0003580889830853965,
+      "reference_mass_kg": 0.0002442822230878999
     },
     {
       "component": "FR B8 pitch horn - measured cross draft",
       "link": "FR_yaw",
       "kind": "horn",
-      "mass_kg": 0.0008623448669598206,
+      "mass_kg": 0.0007166708404112346,
       "volume_m3": 9.135261637518972e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008623448669598206
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010505550883146818,
+      "reference_mass_kg": 0.0007166708404112346
     },
     {
       "component": "FR B8 pitch bearing 4x13x5",
       "link": "FR_yaw",
       "kind": "bearing4",
-      "mass_kg": 0.002462540641281007,
+      "mass_kg": 0.003,
       "volume_m3": 6.008295949990545e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.002462540641281007
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.003,
+      "reference_mass_kg": 0.003
     },
     {
       "component": "FR direct yaw fork",
       "link": "FR_yaw",
       "kind": "PLA",
-      "mass_kg": 0.009430653380656464,
+      "mass_kg": 0.007837553794191052,
       "volume_m3": 9.265267141668826e-06,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.009430653380656464
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.011488931255669344,
+      "reference_mass_kg": 0.007837553794191052
     },
     {
       "component": "FR horn screw M3x8 6",
       "link": "FR_yaw",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "FR horn screw M3x8 7",
       "link": "FR_yaw",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "FR horn screw M3x8 8",
       "link": "FR_yaw",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "FR horn screw M3x8 9",
       "link": "FR_yaw",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "FR metal servo horn",
       "link": "FR_yaw",
       "kind": "steel",
-      "mass_kg": 0.004321448597880875,
+      "mass_kg": 0.0035914357667087963,
       "volume_m3": 6.749515466696823e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.004321448597880875
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.005264622064023523,
+      "reference_mass_kg": 0.0035914357667087963
     },
     {
       "component": "FR spline retaining screw head",
       "link": "FR_yaw",
       "kind": "steel",
-      "mass_kg": 0.0002825064520482297,
+      "mass_kg": 0.00023478325687121464,
       "volume_m3": 4.412366881966864e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0002825064520482297
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0003441646167934154,
+      "reference_mass_kg": 0.00023478325687121464
     },
     {
       "component": "FR B8 pitch servo",
       "link": "FR_pitch",
       "kind": "servo",
-      "mass_kg": 0.036117262738788104,
+      "mass_kg": 0.044,
       "volume_m3": 3.030449024473135e-05,
       "camera_assembly": false,
       "enabled": true,
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.044,
       "servo_model": "Parallax",
-      "reference_mass_kg": 0.036117262738788104
+      "reference_mass_kg": 0.044
     },
     {
       "component": "B9-9 FR rocker - narrowed tread spacing",
       "link": "FR_pitch",
       "kind": "PLA",
-      "mass_kg": 0.016675304411828025,
+      "mass_kg": 0.013858381820106295,
       "volume_m3": 1.6382868058870448e-05,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.016675304411828025
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.020314756392999355,
+      "reference_mass_kg": 0.013858381820106295
     },
     {
       "component": "FR B8 rubber tread",
@@ -1656,6 +1979,8 @@
       "volume_m3": 6.940297495258361e-07,
       "camera_assembly": false,
       "enabled": false,
+      "fixed_mass": false,
+      "assigned_mass_kg": 0,
       "reference_mass_kg": 0.0
     },
     {
@@ -1666,188 +1991,226 @@
       "volume_m3": 6.807020542911477e-07,
       "camera_assembly": false,
       "enabled": false,
+      "fixed_mass": false,
+      "assigned_mass_kg": 0,
       "reference_mass_kg": 0.0
     },
     {
       "component": "FR B8 pitch inner ring spacer",
       "link": "FR_pitch",
       "kind": "PLA",
-      "mass_kg": 1.253486834531226e-05,
+      "mass_kg": 1.0417380534947491e-05,
       "volume_m3": 1.2315043201904e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 1.253486834531226e-05
+      "fixed_mass": false,
+      "assigned_mass_kg": 1.527065357036096e-05,
+      "reference_mass_kg": 1.0417380534947491e-05
     },
     {
       "component": "FR B8 pitch steel axle 4mm - thread detail pending",
       "link": "FR_pitch",
       "kind": "steel",
-      "mass_kg": 0.0013114575061262338,
+      "mass_kg": 0.0010899158667142645,
       "volume_m3": 2.0483184101403642e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0013114575061262338
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.001597688359909484,
+      "reference_mass_kg": 0.0010899158667142645
     },
     {
       "component": "FR B8 pitch M4 head envelope 7x4mm - verify hardware",
       "link": "FR_pitch",
       "kind": "steel",
-      "mass_kg": 0.0009856045674874678,
+      "mass_kg": 0.0008191085501379881,
       "volume_m3": 1.5393804002588014e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0009856045674874678
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.001200716712201865,
+      "reference_mass_kg": 0.0008191085501379881
     },
     {
       "component": "FR B8 pitch inner clamp washer 33.5",
       "link": "FR_pitch",
       "kind": "steel",
-      "mass_kg": 0.00012615738463693347,
+      "mass_kg": 0.00010484589441644713,
       "volume_m3": 1.970406912308425e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00012615738463693347
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00015369173916005715,
+      "reference_mass_kg": 0.00010484589441644713
     },
     {
       "component": "FR B8 pitch M4 locknut envelope - outside access",
       "link": "FR_pitch",
       "kind": "steel",
-      "mass_kg": 0.0010306607762868936,
+      "mass_kg": 0.0008565535124300094,
       "volume_m3": 1.6097520756992017e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0010306607762868936
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012556066190453773,
+      "reference_mass_kg": 0.0008565535124300094
     },
     {
       "component": "FR B9-7 pitch brace M3x12 horizontal screw",
       "link": "FR_pitch",
       "kind": "steel",
-      "mass_kg": 0.0009994332030008352,
+      "mass_kg": 0.0008306011445915799,
       "volume_m3": 1.5609788497524634e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0009994332030008352
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028069214,
+      "reference_mass_kg": 0.0008306011445915799
     },
     {
       "component": "FR B9-7 pitch brace M3 captive nut",
       "link": "FR_pitch",
       "kind": "steel",
-      "mass_kg": 0.0002939362246816485,
+      "mass_kg": 0.0002442822230885009,
       "volume_m3": 4.5908843985420195e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246816485
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308627754,
+      "reference_mass_kg": 0.0002442822230885009
     },
     {
       "component": "RL B8 pitch horn - measured cross draft",
       "link": "RL_yaw",
       "kind": "horn",
-      "mass_kg": 0.0008623448669604487,
+      "mass_kg": 0.0007166708404117567,
       "volume_m3": 9.135261637525627e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008623448669604487
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.001050555088315447,
+      "reference_mass_kg": 0.0007166708404117567
     },
     {
       "component": "RL B8 pitch bearing 4x13x5",
       "link": "RL_yaw",
       "kind": "bearing4",
-      "mass_kg": 0.002462540641281007,
+      "mass_kg": 0.003,
       "volume_m3": 6.008295949998902e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.002462540641281007
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.003,
+      "reference_mass_kg": 0.003
     },
     {
       "component": "RL direct yaw fork",
       "link": "RL_yaw",
       "kind": "PLA",
-      "mass_kg": 0.009431006514308476,
+      "mass_kg": 0.00783784727374994,
       "volume_m3": 9.265614082383381e-06,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.009431006514308476
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.011489361462155392,
+      "reference_mass_kg": 0.00783784727374994
     },
     {
       "component": "RL horn screw M3x8 12",
       "link": "RL_yaw",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "RL horn screw M3x8 13",
       "link": "RL_yaw",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "RL horn screw M3x8 14",
       "link": "RL_yaw",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "RL horn screw M3x8 15",
       "link": "RL_yaw",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "RL metal servo horn",
       "link": "RL_yaw",
       "kind": "steel",
-      "mass_kg": 0.0043214485978808745,
+      "mass_kg": 0.003591435766708796,
       "volume_m3": 6.749515466696822e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0043214485978808745
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.005264622064023522,
+      "reference_mass_kg": 0.003591435766708796
     },
     {
       "component": "RL spline retaining screw head",
       "link": "RL_yaw",
       "kind": "steel",
-      "mass_kg": 0.0002825064520482297,
+      "mass_kg": 0.00023478325687121458,
       "volume_m3": 4.4123668819668633e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0002825064520482297
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0003441646167934153,
+      "reference_mass_kg": 0.00023478325687121458
     },
     {
       "component": "RL B8 pitch servo",
       "link": "RL_pitch",
       "kind": "servo",
-      "mass_kg": 0.036117262738788104,
+      "mass_kg": 0.044,
       "volume_m3": 3.0304490244652633e-05,
       "camera_assembly": false,
       "enabled": true,
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.044,
       "servo_model": "Parallax",
-      "reference_mass_kg": 0.036117262738788104
+      "reference_mass_kg": 0.044
     },
     {
       "component": "B9-9 RL rocker - narrowed tread spacing",
       "link": "RL_pitch",
       "kind": "PLA",
-      "mass_kg": 0.016675742494423267,
+      "mass_kg": 0.013858745898369797,
       "volume_m3": 1.6383298458770775e-05,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.016675742494423267
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.02031529008887576,
+      "reference_mass_kg": 0.013858745898369797
     },
     {
       "component": "RL B8 rubber tread",
@@ -1857,6 +2220,8 @@
       "volume_m3": 6.94029749525495e-07,
       "camera_assembly": false,
       "enabled": false,
+      "fixed_mass": false,
+      "assigned_mass_kg": 0,
       "reference_mass_kg": 0.0
     },
     {
@@ -1867,188 +2232,226 @@
       "volume_m3": 6.807017372457199e-07,
       "camera_assembly": false,
       "enabled": false,
+      "fixed_mass": false,
+      "assigned_mass_kg": 0,
       "reference_mass_kg": 0.0
     },
     {
       "component": "RL B8 pitch inner ring spacer",
       "link": "RL_pitch",
       "kind": "PLA",
-      "mass_kg": 1.2534868345574545e-05,
+      "mass_kg": 1.041738053516547e-05,
       "volume_m3": 1.2315043202161686e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 1.2534868345574545e-05
+      "fixed_mass": false,
+      "assigned_mass_kg": 1.527065357068049e-05,
+      "reference_mass_kg": 1.041738053516547e-05
     },
     {
       "component": "RL B8 pitch steel axle 4mm - thread detail pending",
       "link": "RL_pitch",
       "kind": "steel",
-      "mass_kg": 0.0013114575061269156,
+      "mass_kg": 0.001089915866714831,
       "volume_m3": 2.0483184101414293e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0013114575061269156
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0015976883599103148,
+      "reference_mass_kg": 0.001089915866714831
     },
     {
       "component": "RL B8 pitch M4 head envelope 7x4mm - verify hardware",
       "link": "RL_pitch",
       "kind": "steel",
-      "mass_kg": 0.0009856045674877022,
+      "mass_kg": 0.000819108550138183,
       "volume_m3": 1.5393804002591674e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0009856045674877022
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012007167122021507,
+      "reference_mass_kg": 0.000819108550138183
     },
     {
       "component": "RL B8 pitch inner clamp washer 33.5",
       "link": "RL_pitch",
       "kind": "steel",
-      "mass_kg": 0.00012615738463839598,
+      "mass_kg": 0.00010484589441766258,
       "volume_m3": 1.9704069123312672e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00012615738463839598
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00015369173916183885,
+      "reference_mass_kg": 0.00010484589441766258
     },
     {
       "component": "RL B8 pitch M4 locknut envelope - outside access",
       "link": "RL_pitch",
       "kind": "steel",
-      "mass_kg": 0.00103066077628719,
+      "mass_kg": 0.0008565535124302558,
       "volume_m3": 1.6097520756996647e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00103066077628719
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012556066190457385,
+      "reference_mass_kg": 0.0008565535124302558
     },
     {
       "component": "RL B9-7 pitch brace M3x12 horizontal screw",
       "link": "RL_pitch",
       "kind": "steel",
-      "mass_kg": 0.0009994332029995955,
+      "mass_kg": 0.0008306011445905496,
       "volume_m3": 1.5609788497505274e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0009994332029995955
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012175635028054113,
+      "reference_mass_kg": 0.0008306011445905496
     },
     {
       "component": "RL B9-7 pitch brace M3 captive nut",
       "link": "RL_pitch",
       "kind": "steel",
-      "mass_kg": 0.0002939362246835096,
+      "mass_kg": 0.00024428222309004765,
       "volume_m3": 4.590884398571087e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246835096
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0003580889830885448,
+      "reference_mass_kg": 0.00024428222309004765
     },
     {
       "component": "RR B8 pitch horn - measured cross draft",
       "link": "RR_yaw",
       "kind": "horn",
-      "mass_kg": 0.0008623448669540553,
+      "mass_kg": 0.0007166708404064433,
       "volume_m3": 9.135261637457899e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008623448669540553
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010505550883076584,
+      "reference_mass_kg": 0.0007166708404064433
     },
     {
       "component": "RR B8 pitch bearing 4x13x5",
       "link": "RR_yaw",
       "kind": "bearing4",
-      "mass_kg": 0.002462540641281007,
+      "mass_kg": 0.003,
       "volume_m3": 6.008295949994536e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.002462540641281007
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.003,
+      "reference_mass_kg": 0.003
     },
     {
       "component": "RR direct yaw fork",
       "link": "RR_yaw",
       "kind": "PLA",
-      "mass_kg": 0.00943362638243389,
+      "mass_kg": 0.00784002457330044,
       "volume_m3": 9.26818800563961e-06,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00943362638243389
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.011492553126993117,
+      "reference_mass_kg": 0.00784002457330044
     },
     {
       "component": "RR horn screw M3x8 18",
       "link": "RR_yaw",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "RR horn screw M3x8 19",
       "link": "RR_yaw",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "RR horn screw M3x8 20",
       "link": "RR_yaw",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "RR horn screw M3x8 21",
       "link": "RR_yaw",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058699,
+      "mass_kg": 0.0007042377700567887,
       "volume_m3": 1.3234995778822694e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058699
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481701,
+      "reference_mass_kg": 0.0007042377700567887
     },
     {
       "component": "RR metal servo horn",
       "link": "RR_yaw",
       "kind": "steel",
-      "mass_kg": 0.0043214485978808745,
+      "mass_kg": 0.003591435766708796,
       "volume_m3": 6.749515466696822e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0043214485978808745
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.005264622064023522,
+      "reference_mass_kg": 0.003591435766708796
     },
     {
       "component": "RR spline retaining screw head",
       "link": "RR_yaw",
       "kind": "steel",
-      "mass_kg": 0.0002825064520482297,
+      "mass_kg": 0.00023478325687121464,
       "volume_m3": 4.412366881966864e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0002825064520482297
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0003441646167934154,
+      "reference_mass_kg": 0.00023478325687121464
     },
     {
       "component": "RR B8 pitch servo",
       "link": "RR_pitch",
       "kind": "servo",
-      "mass_kg": 0.036117262738788104,
+      "mass_kg": 0.044,
       "volume_m3": 3.030449024463963e-05,
       "camera_assembly": false,
       "enabled": true,
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.044,
       "servo_model": "Parallax",
-      "reference_mass_kg": 0.036117262738788104
+      "reference_mass_kg": 0.044
     },
     {
       "component": "B9-9 RR rocker - narrowed tread spacing",
       "link": "RR_pitch",
       "kind": "PLA",
-      "mass_kg": 0.01667546554443785,
+      "mass_kg": 0.013858515732937839,
       "volume_m3": 1.638302636568282e-05,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.01667546554443785
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.020314952693446697,
+      "reference_mass_kg": 0.013858515732937839
     },
     {
       "component": "RR B8 rubber tread",
@@ -2058,6 +2461,8 @@
       "volume_m3": 6.940297495301872e-07,
       "camera_assembly": false,
       "enabled": false,
+      "fixed_mass": false,
+      "assigned_mass_kg": 0,
       "reference_mass_kg": 0.0
     },
     {
@@ -2068,413 +2473,496 @@
       "volume_m3": 6.807020542915262e-07,
       "camera_assembly": false,
       "enabled": false,
+      "fixed_mass": false,
+      "assigned_mass_kg": 0,
       "reference_mass_kg": 0.0
     },
     {
       "component": "RR B8 pitch inner ring spacer",
       "link": "RR_pitch",
       "kind": "PLA",
-      "mass_kg": 1.2534868345315382e-05,
+      "mass_kg": 1.0417380534950087e-05,
       "volume_m3": 1.2315043201907069e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 1.2534868345315382e-05
+      "fixed_mass": false,
+      "assigned_mass_kg": 1.5270653570364764e-05,
+      "reference_mass_kg": 1.0417380534950087e-05
     },
     {
       "component": "RR B8 pitch steel axle 4mm - thread detail pending",
       "link": "RR_pitch",
       "kind": "steel",
-      "mass_kg": 0.001311457506126235,
+      "mass_kg": 0.0010899158667142654,
       "volume_m3": 2.0483184101403658e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.001311457506126235
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0015976883599094853,
+      "reference_mass_kg": 0.0010899158667142654
     },
     {
       "component": "RR B8 pitch M4 head envelope 7x4mm - verify hardware",
       "link": "RR_pitch",
       "kind": "steel",
-      "mass_kg": 0.0009856045674874686,
+      "mass_kg": 0.0008191085501379889,
       "volume_m3": 1.5393804002588027e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0009856045674874686
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012007167122018662,
+      "reference_mass_kg": 0.0008191085501379889
     },
     {
       "component": "RR B8 pitch inner clamp washer 33.5",
       "link": "RR_pitch",
       "kind": "steel",
-      "mass_kg": 0.00012615738463743288,
+      "mass_kg": 0.00010484589441686216,
       "volume_m3": 1.970406912316225e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.00012615738463743288
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00015369173916066555,
+      "reference_mass_kg": 0.00010484589441686216
     },
     {
       "component": "RR B8 pitch M4 locknut envelope - outside access",
       "link": "RR_pitch",
       "kind": "steel",
-      "mass_kg": 0.0010306607762868942,
+      "mass_kg": 0.00085655351243001,
       "volume_m3": 1.6097520756992028e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0010306607762868942
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012556066190453781,
+      "reference_mass_kg": 0.00085655351243001
     },
     {
       "component": "RR B9-7 pitch brace M3x12 horizontal screw",
       "link": "RR_pitch",
       "kind": "steel",
-      "mass_kg": 0.0009994332029995558,
+      "mass_kg": 0.0008306011445905167,
       "volume_m3": 1.5609788497504652e-07,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0009994332029995558
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.001217563502805363,
+      "reference_mass_kg": 0.0008306011445905167
     },
     {
       "component": "RR B9-7 pitch brace M3 captive nut",
       "link": "RR_pitch",
       "kind": "steel",
-      "mass_kg": 0.0002939362246800657,
+      "mass_kg": 0.00024428222308718546,
       "volume_m3": 4.590884398517298e-08,
       "camera_assembly": false,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246800657
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308434923,
+      "reference_mass_kg": 0.00024428222308718546
     },
     {
       "component": "Horn M3x8 0",
       "link": "camera_input",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058715,
+      "mass_kg": 0.00070423777005679,
       "volume_m3": 1.323499577882272e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058715
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.001032329670748172,
+      "reference_mass_kg": 0.00070423777005679
     },
     {
       "component": "Horn M3x8 1",
       "link": "camera_input",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058707,
+      "mass_kg": 0.0007042377700567893,
       "volume_m3": 1.3234995778822704e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058707
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.001032329670748171,
+      "reference_mass_kg": 0.0007042377700567893
     },
     {
       "component": "M3 metal horn",
       "link": "camera_input",
       "kind": "steel",
-      "mass_kg": 0.004321448597880874,
+      "mass_kg": 0.003591435766708795,
       "volume_m3": 6.749515466696821e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.004321448597880874
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.005264622064023521,
+      "reference_mass_kg": 0.003591435766708795
     },
     {
       "component": "Horn retaining screw head",
       "link": "camera_input",
       "kind": "steel",
-      "mass_kg": 0.0002825064520482294,
+      "mass_kg": 0.00023478325687121434,
       "volume_m3": 4.412366881966858e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0002825064520482294
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00034416461679341495,
+      "reference_mass_kg": 0.00023478325687121434
     },
     {
       "component": "Link M3x12 0",
       "link": "camera_input",
       "kind": "steel",
-      "mass_kg": 0.0010260083204409074,
+      "mass_kg": 0.0008526869857434484,
       "volume_m3": 1.6024855718916575e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0010260083204409074
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.001249938746075493,
+      "reference_mass_kg": 0.0008526869857434484
     },
     {
       "component": "Link M3 nut 0",
       "link": "camera_input",
       "kind": "steel",
-      "mass_kg": 0.0002939362246806071,
+      "mass_kg": 0.0002442822230876354,
       "volume_m3": 4.590884398525754e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246806071
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0003580889830850088,
+      "reference_mass_kg": 0.0002442822230876354
     },
     {
       "component": "Parallax M3 crank",
       "link": "camera_input",
       "kind": "PLA",
-      "mass_kg": 0.003999720855616702,
+      "mass_kg": 0.003324056786133479,
       "volume_m3": 3.929577381711947e-06,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.003999720855616702
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.004872675953322814,
+      "reference_mass_kg": 0.003324056786133479
     },
     {
       "component": "Link flanged bushing 1",
       "link": "camera_input",
       "kind": "PLA",
-      "mass_kg": 8.596297595194535e-05,
+      "mass_kg": 7.144143901143195e-05,
       "volume_m3": 8.445543530645431e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 8.596297595194535e-05
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00010472473978000335,
+      "reference_mass_kg": 7.144143901143195e-05
     },
     {
       "component": "Link M3x12 1",
       "link": "upper_rocker",
       "kind": "steel",
-      "mass_kg": 0.0010260083204409072,
+      "mass_kg": 0.0008526869857434483,
       "volume_m3": 1.6024855718916573e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0010260083204409072
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012499387460754928,
+      "reference_mass_kg": 0.0008526869857434483
     },
     {
       "component": "Link M3 nut 1",
       "link": "upper_rocker",
       "kind": "steel",
-      "mass_kg": 0.0002939362246806073,
+      "mass_kg": 0.00024428222308763557,
       "volume_m3": 4.5908843985257565e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246806073
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.000358088983085009,
+      "reference_mass_kg": 0.00024428222308763557
     },
     {
       "component": "Upper 40T gear and lever",
       "link": "upper_rocker",
       "kind": "PLA",
-      "mass_kg": 0.006596772027553283,
+      "mass_kg": 0.005482393801050149,
       "volume_m3": 6.481083827482893e-06,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.006596772027553283
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.008036543946078787,
+      "reference_mass_kg": 0.005482393801050149
     },
     {
       "component": "Link flanged bushing 2",
       "link": "upper_rocker",
       "kind": "PLA",
-      "mass_kg": 8.596297595194526e-05,
+      "mass_kg": 7.144143901143189e-05,
       "volume_m3": 8.445543530645423e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 8.596297595194526e-05
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00010472473978000324,
+      "reference_mass_kg": 7.144143901143189e-05
     },
     {
       "component": "Lens",
       "link": "camera_cradle",
       "kind": "PLA",
-      "mass_kg": 6.503742022431892e-05,
+      "mass_kg": 5.4050791506030964e-05,
       "volume_m3": 6.389685298149974e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 6.503742022431892e-05
+      "fixed_mass": false,
+      "assigned_mass_kg": 7.923209769705969e-05,
+      "reference_mass_kg": 5.4050791506030964e-05
     },
     {
       "component": "TimerCamera-X housing",
       "link": "camera_cradle",
       "kind": "camera",
-      "mass_kg": 0.011491856325978033,
+      "mass_kg": 0.014,
       "volume_m3": 1.8221464602986136e-05,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.011491856325978033
+      "fixed_mass": true,
+      "assigned_mass_kg": 0.014,
+      "reference_mass_kg": 0.014
     },
     {
       "component": "Camera ear screw -16.0",
       "link": "camera_cradle",
       "kind": "steel",
-      "mass_kg": 0.001033225359600997,
+      "mass_kg": 0.0008586848663110882,
       "volume_m3": 1.613757606333689e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.001033225359600997
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012587309329402773,
+      "reference_mass_kg": 0.0008586848663110882
     },
     {
       "component": "Camera ear nut -16.0",
       "link": "camera_cradle",
       "kind": "steel",
-      "mass_kg": 0.00029393622468221723,
+      "mass_kg": 0.0002442822230889735,
       "volume_m3": 4.590884398550902e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468221723
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308697034,
+      "reference_mass_kg": 0.0002442822230889735
     },
     {
       "component": "Camera ear screw 16.0",
       "link": "camera_cradle",
       "kind": "steel",
-      "mass_kg": 0.001033225359600997,
+      "mass_kg": 0.0008586848663110882,
       "volume_m3": 1.613757606333689e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.001033225359600997
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0012587309329402773,
+      "reference_mass_kg": 0.0008586848663110882
     },
     {
       "component": "Camera ear nut 16.0",
       "link": "camera_cradle",
       "kind": "steel",
-      "mass_kg": 0.00029393622468166863,
+      "mass_kg": 0.0002442822230885176,
       "volume_m3": 4.590884398542333e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468166863
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.000358088983086302,
+      "reference_mass_kg": 0.0002442822230885176
     },
     {
       "component": "Camera inner sleeve 1",
       "link": "camera_cradle",
       "kind": "steel",
-      "mass_kg": 0.0004718833296583441,
+      "mass_kg": 0.0003921691140048895,
       "volume_m3": 7.370176365321624e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0004718833296583441
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0005748737564950867,
+      "reference_mass_kg": 0.0003921691140048895
     },
     {
       "component": "Camera outer washer 1",
       "link": "camera_cradle",
       "kind": "steel",
-      "mass_kg": 6.154999952065444e-05,
+      "mass_kg": 5.115249313107326e-05,
       "volume_m3": 9.613273519984862e-09,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 6.154999952065444e-05
+      "fixed_mass": false,
+      "assigned_mass_kg": 7.498353345588192e-05,
+      "reference_mass_kg": 5.115249313107326e-05
     },
     {
       "component": "Camera shoulder axle 1",
       "link": "camera_cradle",
       "kind": "steel",
-      "mass_kg": 0.0024555030364323024,
+      "mass_kg": 0.002040700295412405,
       "volume_m3": 3.8351620637228055e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0024555030364323024
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0029914264097037884,
+      "reference_mass_kg": 0.002040700295412405
     },
     {
       "component": "Camera pivot nut 1",
       "link": "camera_cradle",
       "kind": "steel",
-      "mass_kg": 0.000611963593743998,
+      "mass_kg": 0.000508585926389036,
       "volume_m3": 9.558039734768462e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.000611963593743998
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00074552709931194,
+      "reference_mass_kg": 0.000508585926389036
     },
     {
       "component": "Camera inner sleeve -1",
       "link": "camera_cradle",
       "kind": "steel",
-      "mass_kg": 0.0004616249964049016,
+      "mass_kg": 0.0003836436984830439,
       "volume_m3": 7.209955139988542e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0004616249964049016
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0005623765009191063,
+      "reference_mass_kg": 0.0003836436984830439
     },
     {
       "component": "Camera outer washer -1",
       "link": "camera_cradle",
       "kind": "steel",
-      "mass_kg": 6.154999952065296e-05,
+      "mass_kg": 5.115249313107203e-05,
       "volume_m3": 9.613273519984632e-09,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 6.154999952065296e-05
+      "fixed_mass": false,
+      "assigned_mass_kg": 7.498353345588012e-05,
+      "reference_mass_kg": 5.115249313107203e-05
     },
     {
       "component": "Camera shoulder axle -1",
       "link": "camera_cradle",
       "kind": "steel",
-      "mass_kg": 0.003252052556372632,
+      "mass_kg": 0.002702690452433192,
       "volume_m3": 5.079264170470897e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.003252052556372632
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0039618260529673,
+      "reference_mass_kg": 0.002702690452433192
     },
     {
       "component": "Camera pivot nut -1",
       "link": "camera_cradle",
       "kind": "steel",
-      "mass_kg": 0.000611963593743998,
+      "mass_kg": 0.000508585926389036,
       "volume_m3": 9.558039734768462e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.000611963593743998
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00074552709931194,
+      "reference_mass_kg": 0.000508585926389036
     },
     {
       "component": "Output M3x8 0",
       "link": "camera_cradle",
       "kind": "steel",
-      "mass_kg": 0.000847384589805869,
+      "mass_kg": 0.0007042377700567879,
       "volume_m3": 1.323499577882268e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.000847384589805869
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.001032329670748169,
+      "reference_mass_kg": 0.0007042377700567879
     },
     {
       "component": "Output M3 nut 0",
       "link": "camera_cradle",
       "kind": "steel",
-      "mass_kg": 0.00029393622468110994,
+      "mass_kg": 0.0002442822230880533,
       "volume_m3": 4.5908843985336074e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.00029393622468110994
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0003580889830856214,
+      "reference_mass_kg": 0.0002442822230880533
     },
     {
       "component": "Output M3x8 1",
       "link": "camera_cradle",
       "kind": "steel",
-      "mass_kg": 0.0008473845898058696,
+      "mass_kg": 0.0007042377700567883,
       "volume_m3": 1.3234995778822688e-07,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0008473845898058696
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0010323296707481697,
+      "reference_mass_kg": 0.0007042377700567883
     },
     {
       "component": "Output M3 nut 1",
       "link": "camera_cradle",
       "kind": "steel",
-      "mass_kg": 0.0002939362246818242,
+      "mass_kg": 0.0002442822230886469,
       "volume_m3": 4.590884398544764e-08,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0002939362246818242
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.00035808898308649156,
+      "reference_mass_kg": 0.0002442822230886469
     },
     {
       "component": "Camera 20T output gear",
       "link": "camera_cradle",
       "kind": "PLA",
-      "mass_kg": 0.0022444711027801195,
+      "mass_kg": 0.001865317523346615,
       "volume_m3": 2.2051096058379636e-06,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0022444711027801195
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.0027343359112390747,
+      "reference_mass_kg": 0.001865317523346615
     },
     {
       "component": "Centred camera cradle",
       "link": "camera_cradle",
       "kind": "PLA",
-      "mass_kg": 0.013242547815067902,
+      "mass_kg": 0.011005513264396652,
       "volume_m3": 1.3010312031464581e-05,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.013242547815067902
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.01613278691901608,
+      "reference_mass_kg": 0.011005513264396652
     },
     {
       "component": "Camera pushrod",
       "link": "camera_link",
       "kind": "PLA",
-      "mass_kg": 0.0018997230482403252,
+      "mass_kg": 0.0015788070013460426,
       "volume_m3": 1.8664074297582548e-06,
       "camera_assembly": true,
       "enabled": true,
-      "reference_mass_kg": 0.0018997230482403252
+      "fixed_mass": false,
+      "assigned_mass_kg": 0.002314345212900236,
+      "reference_mass_kg": 0.0015788070013460426
     }
   ],
   "limitations": [
     "Full robot calibrated to measured mass; camera mass can be excluded without changing other part masses",
     "Moving camera bodies retain 1 mg each when camera mass is excluded, to satisfy MuJoCo mass requirements",
-    "CAD solid inertia scaled uniformly to provisional component masses; equipment internals approximated",
+    "Assigned component masses are fixed; CAD estimates and extra wiring are scaled to the measured total",
+    "CAD solid inertia follows each component mass; equipment internals approximated",
     "Segmented convex CAD hulls after 0.5 mm vertex clustering; small holes/fasteners omitted",
     "Estimated 5 V direct-drive servo ratings; no backlash, thermal or supply-current model",
     "Yaw conservatively limited to +/-45 degrees; larger range not cleared",

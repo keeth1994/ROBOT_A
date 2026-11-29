@@ -291,10 +291,12 @@ def main():
             )[2]
         is_camera = camera_component(r)
         simulated_mass = 0 if exclude_camera_mass and is_camera else mass
-        groups[g].append((simulated_mass, np.array(r["com_m"]), np.array(r["unit_inertia_m2"])))
+        fixed_mass = kind == "servo" or kind in masscfg["fixed_mass_kg"]
+        groups[g].append((simulated_mass, np.array(r["com_m"]), np.array(r["unit_inertia_m2"]), fixed_mass))
         audit.append(
             dict(component=n, link=g, kind=kind, mass_kg=mass, volume_m3=r["volume_m3"],
-                 camera_assembly=is_camera, enabled=enabled)
+                 camera_assembly=is_camera, enabled=enabled, fixed_mass=fixed_mass,
+                 assigned_mass_kg=mass)
         )
         if kind == "servo":
             joint = n[:2] + ("_pitch" if "pitch servo" in n else "_yaw")
@@ -391,6 +393,7 @@ def main():
             masscfg["extra_wiring_fasteners_kg"],
             np.array([0, 0, 0.025]),
             np.diag([0.14**2 + 0.05**2, 0.14**2 + 0.05**2, 2 * 0.14**2]) / 12,
+            False,
         )
     )
     # Keep other part masses unchanged when removing the camera.
@@ -398,10 +401,15 @@ def main():
     measured_mass = masscfg["measured_total_mass_kg"]
     if not math.isfinite(measured_mass) or measured_mass <= 0:
         raise ValueError("Measured robot mass must be a positive number in kilograms.")
-    mass_scale = measured_mass / estimated_mass
+    fixed_mass_total = sum(part["mass_kg"] for part in audit if part["fixed_mass"])
+    estimated_remainder = estimated_mass - fixed_mass_total
+    if estimated_remainder <= 0 or measured_mass <= fixed_mass_total:
+        raise ValueError("Measured robot mass must leave room for the estimated parts.")
+    mass_scale = (measured_mass - fixed_mass_total) / estimated_remainder
     camera_mass = 0
     for part in audit:
-        part["mass_kg"] *= mass_scale
+        if not part["fixed_mass"]:
+            part["mass_kg"] *= mass_scale
         part["reference_mass_kg"] = part["mass_kg"]
         if part["camera_assembly"]:
             camera_mass += part["mass_kg"]
@@ -409,7 +417,8 @@ def main():
                 part["mass_kg"] = 0
     numerical_mass = 0
     for g, entries in groups.items():
-        entries = [(m * mass_scale, c, s) for m, c, s in entries if m > 0]
+        entries = [(m if fixed else m * mass_scale, c, s)
+                   for m, c, s, fixed in entries if m > 0]
         if not entries:
             # MuJoCo needs a small positive mass on moving parts.
             entries = [(1e-6, origins[g], np.eye(3) * 1e-6)]
@@ -494,13 +503,15 @@ def main():
         removed_camera_mass_kg=camera_mass if exclude_camera_mass else 0,
         numerical_camera_mass_kg=numerical_mass,
         estimated_total_mass_kg=estimated_mass,
+        fixed_mass_kg=fixed_mass_total,
         mass_scale=mass_scale,
         neutral_bounds_m=np.ptp(allv, axis=0).tolist(),
         parts=audit,
         limitations=[
             "Full robot calibrated to measured mass; camera mass can be excluded without changing other part masses",
             "Moving camera bodies retain 1 mg each when camera mass is excluded, to satisfy MuJoCo mass requirements",
-            "CAD solid inertia scaled uniformly to provisional component masses; equipment internals approximated",
+            "Assigned component masses are fixed; CAD estimates and extra wiring are scaled to the measured total",
+            "CAD solid inertia follows each component mass; equipment internals approximated",
             "Segmented convex CAD hulls after 0.5 mm vertex clustering; small holes/fasteners omitted",
             "Estimated 5 V direct-drive servo ratings; no backlash, thermal or supply-current model",
             "Yaw conservatively limited to +/-45 degrees; larger range not cleared",

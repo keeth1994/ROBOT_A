@@ -53,6 +53,12 @@ def main():
         mass_settings = json.loads((ROOT / "reference/b10_mass.json").read_text())
         assert manifest["camera_mass_enabled"] == (not mass_settings["exclude_camera_mass"])
         for part in manifest["parts"]:
+            if part["kind"] == "servo":
+                assigned_mass = config["servos"][part["servo_model"]]["mass_kg"]
+                np.testing.assert_allclose(part["reference_mass_kg"], assigned_mass, atol=1e-12)
+            elif part["enabled"] and part["kind"] in mass_settings["fixed_mass_kg"]:
+                assigned_mass = mass_settings["fixed_mass_kg"][part["kind"]]
+                np.testing.assert_allclose(part["reference_mass_kg"], assigned_mass, atol=1e-12)
             expected_part_mass = (0 if part["camera_assembly"] and mass_settings["exclude_camera_mass"]
                                   else part["reference_mass_kg"])
             np.testing.assert_allclose(part["mass_kg"], expected_part_mass, atol=1e-12)

@@ -1314,7 +1314,7 @@
           <geom type="mesh" mesh="cad_147" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
           <geom type="mesh" mesh="cad_148" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
           <geom type="mesh" mesh="cad_149" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
-          <inertial mass="0.0575542904" pos="-0.00134937474 0.00297320723 -0.017316876" fullinertia="3.97917415e-05 3.94797783e-05 2.31262284e-05 6.6640482e-06 -1.67971574e-06 2.24349961e-06" />
+          <inertial mass="0.0618157176" pos="-0.000655112701 0.00191160192 -0.0155977824" fullinertia="3.69877482e-05 3.65921047e-05 2.15892364e-05 6.24706558e-06 -1.6740117e-06 2.27608014e-06" />
         </body>
         <geom type="mesh" mesh="cad_130" rgba=".9 .65 .1 1" contype="0" conaffinity="0" group="1" mass="0" />
         <geom type="mesh" mesh="cad_131" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
@@ -1354,7 +1354,7 @@
         <geom type="mesh" mesh="cad_136" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
         <geom type="mesh" mesh="cad_137" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
         <geom type="mesh" mesh="cad_138" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
-        <inertial mass="0.0207516543" pos="0.0116306823 0.0138651506 0.00884606912" fullinertia="1.08897971e-05 9.1096463e-06 1.78897702e-05 -4.92363814e-07 -1.48414858e-06 -1.79387809e-06" />
+        <inertial mass="0.0181995738" pos="0.0116325987 0.0160097123 0.00918156236" fullinertia="1.06188095e-05 7.62535741e-06 1.63947219e-05 -4.15061744e-07 -1.23364626e-06 -1.72769399e-06" />
       </body>
       <body name="RL_yaw" pos="-0.056 0.0399128785 0.01975">
         <joint name="RL_yaw" axis="0 0 1" range="-0.785398163 0.785398163" damping=".001" armature=".000001" />
@@ -1411,7 +1411,7 @@
           <geom type="mesh" mesh="cad_187" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
           <geom type="mesh" mesh="cad_188" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
           <geom type="mesh" mesh="cad_189" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
-          <inertial mass="0.0575527898" pos="-0.00297290643 -0.00134857933 -0.017315625" fullinertia="3.94754317e-05 3.97882192e-05 2.31251053e-05 -6.66365387e-06 -2.24260055e-06 -1.67777742e-06" />
+          <inertial mass="0.0618144705" pos="-0.00191134775 -0.000654483222 -0.0155967797" fullinertia="3.65882295e-05 3.69845795e-05 2.15882177e-05 -6.24668656e-06 -2.27524243e-06 -1.67229239e-06" />
         </body>
         <geom type="mesh" mesh="cad_170" rgba=".9 .65 .1 1" contype="0" conaffinity="0" group="1" mass="0" />
         <geom type="mesh" mesh="cad_171" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
@@ -1450,7 +1450,7 @@
         <geom type="mesh" mesh="cad_176" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
         <geom type="mesh" mesh="cad_177" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
         <geom type="mesh" mesh="cad_178" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
-        <inertial mass="0.0207493854" pos="-0.0138637425 0.0116372112 0.00884643222" fullinertia="9.10778355e-06 1.08904158e-05 1.78885057e-05 4.91353785e-07 1.79376466e-06 -1.48413972e-06" />
+        <inertial mass="0.0181976882" pos="-0.0160086002 0.0116387857 0.0091819412" fullinertia="7.62380452e-06 1.06194147e-05 1.63937661e-05 4.13980896e-07 1.72759308e-06 -1.23360112e-06" />
       </body>
       <body name="FR_yaw" pos="0.056 -0.0399128785 0.01975">
         <joint name="FR_yaw" axis="0 0 1" range="-0.785398163 0.785398163" damping=".001" armature=".000001" />
@@ -1515,7 +1515,7 @@
           <geom type="mesh" mesh="cad_167" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
           <geom type="mesh" mesh="cad_168" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
           <geom type="mesh" mesh="cad_169" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
-          <inertial mass="0.0575523517" pos="0.00297268966 0.00134854412 -0.017315265" fullinertia="3.94744473e-05 3.97868717e-05 2.31248117e-05 -6.66358632e-06 2.24202664e-06 1.67767815e-06" />
+          <inertial mass="0.0618141064" pos="0.00191117377 0.000654451887 -0.015596491" fullinertia="3.65873486e-05 3.6983377e-05 2.15879488e-05 -6.24662118e-06 2.27472871e-06 1.67219461e-06" />
         </body>
         <geom type="mesh" mesh="cad_150" rgba=".9 .65 .1 1" contype="0" conaffinity="0" group="1" mass="0" />
         <geom type="mesh" mesh="cad_151" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
@@ -1554,7 +1554,7 @@
         <geom type="mesh" mesh="cad_156" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
         <geom type="mesh" mesh="cad_157" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
         <geom type="mesh" mesh="cad_158" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
-        <inertial mass="0.0207490323" pos="0.013863931 -0.0116367974 0.00884633197" fullinertia="9.10755648e-06 1.08903564e-05 1.78882448e-05 4.91451238e-07 -1.7937883e-06 1.4840882e-06" />
+        <inertial mass="0.0181973947" pos="0.0160088135 -0.0116383936 0.00918185161" fullinertia="7.62361696e-06 1.06193512e-05 1.6393534e-05 4.14077187e-07 -1.72761514e-06 1.23356069e-06" />
       </body>
       <body name="RR_yaw" pos="-0.056 -0.0399128785 0.01975">
         <joint name="RR_yaw" axis="0 0 1" range="-0.785398163 0.785398163" damping=".001" armature=".000001" />
@@ -1617,7 +1617,7 @@
           <geom type="mesh" mesh="cad_207" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
           <geom type="mesh" mesh="cad_208" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
           <geom type="mesh" mesh="cad_209" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
-          <inertial mass="0.0575525128" pos="0.00134845818 -0.00297287367 -0.0173154033" fullinertia="3.97876102e-05 3.9474671e-05 2.31249855e-05 6.66361551e-06 1.67743536e-06 -2.24249269e-06" />
+          <inertial mass="0.0618142403" pos="0.000654386895 -0.00191131845 -0.0155966017" fullinertia="3.69840327e-05 3.6587552e-05 2.15881064e-05 6.24664728e-06 1.67199052e-06 -2.27513842e-06" />
         </body>
         <geom type="mesh" mesh="cad_190" rgba=".9 .65 .1 1" contype="0" conaffinity="0" group="1" mass="0" />
         <geom type="mesh" mesh="cad_191" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
@@ -1657,7 +1657,7 @@
         <geom type="mesh" mesh="cad_196" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
         <geom type="mesh" mesh="cad_197" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
         <geom type="mesh" mesh="cad_198" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
-        <inertial mass="0.0207520053" pos="-0.0116310955 -0.0138649584 0.0088461694" fullinertia="1.08898562e-05 9.10987021e-06 1.78900281e-05 -4.9226412e-07 1.48419979e-06 1.79385394e-06" />
+        <inertial mass="0.0181998655" pos="-0.0116329902 -0.0160094959 0.009181652" fullinertia="1.06188731e-05 7.62554234e-06 1.63949517e-05 -4.14963617e-07 1.23368643e-06 1.72767153e-06" />
       </body>
       <body name="camera_input" pos="-0.0345 -0.05485 0.132">
         <joint name="camera_input" axis="0 1 0" damping=".0005" armature=".000001" />
@@ -1668,7 +1668,7 @@
           <geom name="collision_242_1" type="mesh" mesh="collision_242_1" mass="0" group="3" rgba=".1 .8 .6 .3" contype="2" conaffinity="3" friction=".8 .002 .0001" solref=".006 1" />
           <geom name="collision_242_2" type="mesh" mesh="collision_242_2" mass="0" group="3" rgba=".1 .8 .6 .3" contype="2" conaffinity="3" friction=".8 .002 .0001" solref=".006 1" />
           <geom name="collision_242_3" type="mesh" mesh="collision_242_3" mass="0" group="3" rgba=".1 .8 .6 .3" contype="2" conaffinity="3" friction=".8 .002 .0001" solref=".006 1" />
-          <inertial mass="0.00189972305" pos="0.00124999999 0 0.0255" fullinertia="4.87504338e-07 5.01621499e-07 1.8220562e-08 1.89589361e-21 -2.30595169e-08 0" />
+          <inertial mass="0.001578807" pos="0.00124999999 0 0.0255" fullinertia="4.051513e-07 4.16883679e-07 1.51426024e-08 1.57562446e-21 -1.91641233e-08 0" />
         </body>
         <geom type="mesh" mesh="cad_210" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
         <geom type="mesh" mesh="cad_211" rgba=".2 .5 .3 1" contype="0" conaffinity="0" group="1" mass="0" />
@@ -1685,7 +1685,7 @@
         <geom name="collision_216_5" type="mesh" mesh="collision_216_5" mass="0" group="3" rgba=".1 .8 .6 .3" contype="2" conaffinity="3" friction=".8 .002 .0001" solref=".006 1" />
         <geom type="mesh" mesh="cad_217" rgba=".75 .8 .87 1" contype="0" conaffinity="0" group="1" mass="0" />
         <geom name="collision_217_0" type="mesh" mesh="collision_217_0" mass="0" group="3" rgba=".1 .8 .6 .3" contype="2" conaffinity="3" friction=".8 .002 .0001" solref=".006 1" />
-        <inertial mass="0.0117043526" pos="-0.00559888187 -0.00298325436 0.00231913281" fullinertia="6.33290544e-07 2.1209135e-06 1.79806162e-06 -2.12757654e-08 5.8238554e-07 8.81271058e-09" />
+        <inertial mass="0.009727162" pos="-0.00559888187 -0.00298325436 0.00231913281" fullinertia="5.26310162e-07 1.76263224e-06 1.49431902e-06 -1.7681697e-08 4.84004428e-07 7.32399871e-09" />
       </body>
       <body name="upper_rocker" pos="-0.032 -0.061 0.183">
         <joint name="upper_rocker" axis="0 1 0" damping=".0005" armature=".000001" />
@@ -1706,7 +1706,7 @@
         <geom name="collision_220_11" type="mesh" mesh="collision_220_11" mass="0" group="3" rgba=".1 .8 .6 .3" contype="2" conaffinity="3" friction=".8 .002 .0001" solref=".006 1" />
         <geom type="mesh" mesh="cad_221" rgba=".75 .8 .87 1" contype="0" conaffinity="0" group="1" mass="0" />
         <geom name="collision_221_0" type="mesh" mesh="collision_221_0" mass="0" group="3" rgba=".1 .8 .6 .3" contype="2" conaffinity="3" friction=".8 .002 .0001" solref=".006 1" />
-        <inertial mass="0.00800267955" pos="-0.00775188224 0.000812591793 0.00321093485" fullinertia="1.33539359e-06 3.459627e-06 2.28064285e-06 1.35835349e-07 4.72624623e-07 -5.62648434e-08" />
+        <inertial mass="0.00665080445" pos="-0.00775188224 0.000812591793 0.00321093485" fullinertia="1.10980848e-06 2.8751998e-06 1.89537886e-06 1.12888982e-07 3.92785182e-07 -4.67601468e-08" />
       </body>
       <body name="camera_cradle" pos="-0.032 0 0.22065">
         <joint name="camera_cradle" axis="0 1 0" damping=".035" armature=".000001" range="-0.872664626 2.44346095" />
@@ -1759,7 +1759,7 @@
         <geom name="collision_241_20" type="mesh" mesh="collision_241_20" mass="0" group="3" rgba=".1 .8 .6 .3" contype="2" conaffinity="3" friction=".8 .002 .0001" solref=".006 1" />
         <geom name="collision_241_21" type="mesh" mesh="collision_241_21" mass="0" group="3" rgba=".1 .8 .6 .3" contype="2" conaffinity="3" friction=".8 .002 .0001" solref=".006 1" />
         <geom name="collision_241_22" type="mesh" mesh="collision_241_22" mass="0" group="3" rgba=".1 .8 .6 .3" contype="2" conaffinity="3" friction=".8 .002 .0001" solref=".006 1" />
-        <inertial mass="0.0399689686" pos="-0.000391276968 -0.0135691832 0.0103569065" fullinertia="7.11708518e-05 7.03313888e-06 6.80661515e-05 -2.9375266e-07 -7.40012798e-07 -4.71869592e-06" />
+        <inertial mass="0.0376665361" pos="7.34842728e-05 -0.0119662953 0.0112427848" fullinertia="6.08675576e-05 7.03863048e-06 5.80034619e-05 -4.5361099e-07 -1.09877359e-06 -4.32086791e-06" />
         <camera name="project_camera" pos="0.0192836283 0 0.0229813333" xyaxes="0 -1 0 0.64278761 0 0.766044443" fovy="42.9470936" />
       </body>
       <geom type="mesh" mesh="cad_0" rgba=".08 .09 .11 1" contype="0" conaffinity="0" group="1" mass="0" />
@@ -2323,7 +2323,7 @@
       <geom name="collision_129_22" type="mesh" mesh="collision_129_22" mass="0" group="3" rgba=".1 .8 .6 .3" contype="2" conaffinity="3" friction=".8 .002 .0001" solref=".006 1" />
       <geom name="collision_129_23" type="mesh" mesh="collision_129_23" mass="0" group="3" rgba=".1 .8 .6 .3" contype="2" conaffinity="3" friction=".8 .002 .0001" solref=".006 1" />
       <geom name="collision_129_24" type="mesh" mesh="collision_129_24" mass="0" group="3" rgba=".1 .8 .6 .3" contype="2" conaffinity="3" friction=".8 .002 .0001" solref=".006 1" />
-      <inertial mass="0.805210254" pos="-0.0118938758 -0.00233177223 0.0542345787" fullinertia="0.00324715614 0.00333087295 0.00260763333 -8.62342222e-05 0.000491040864 0.000145675582" />
+      <inertial mass="0.804323633" pos="-0.0122987697 -0.00225298063 0.0526679506" fullinertia="0.00323117981 0.0033431765 0.00257146013 -8.75050114e-05 0.000512393348 0.000152254619" />
       <site name="imu_site" pos="0 0 0.0901" size=".001" />
       <site name="ir_left_site" pos="0.004 0.0716 0.06455" xyaxes="1 0 0 0 0 -1" size=".001" />
       <site name="ir_right_site" pos="0.004 -0.0716 0.06455" xyaxes="-1 0 0 0 0 -1" size=".001" />
